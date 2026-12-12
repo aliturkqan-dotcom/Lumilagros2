@@ -318,12 +318,6 @@ export function buildWorld(sc) {
     W.islands.push({ g, y, ph: Math.random() * 6 }); return g; };
   island(-60, 52, -120, 9); island(70, 40, -95, 6); island(110, 58, 40, 8); island(-120, 46, 60, 7); island(-30, 66, 130, 6);
   W.castle = island(10, 78, -170, 14, true);
-  /* qüllənin iki yanında sehrli şəlalələr (balkon səviyyəsindən süzülür, dibində rəngli duman) — yalnız görünüşdür, keçidə mane olmur */
-  [-4.9, 4.9].forEach(wx => { const wz = TW.z + Math.sqrt(36 - wx * wx) - .5, gy = H(wx, wz);
-    const f = new THREE.Mesh(new THREE.PlaneGeometry(1.9, 10.2), fallMat); f.position.set(wx, gy + 5.4, wz); f.rotation.y = wx < 0 ? -.8 : .8; sc.add(f);
-    const m1 = glowSprite(0xffc86a, 5.2, .32); m1.position.set(wx, gy + .9, wz + .8); sc.add(m1);
-    const m2 = glowSprite(0x8fe9ff, 6.5, .22); m2.position.set(wx, gy + 1.4, wz + 1); sc.add(m2); });
-
   /* clouds (soft billboards) */
   W.clouds = []; const cloudT = canvasTex(256, 128, (x, w, h) => { for (let k = 0; k < 14; k++) { const cx = RR(50, w - 50), cy = RR(45, h - 35), r = RR(25, 55), g = x.createRadialGradient(cx, cy, 0, cx, cy, r); g.addColorStop(0, "rgba(255,255,255,.55)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, w, h); } });
   for (let k = 0; k < 10; k++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: cloudT, color: 0x5a4aa8, transparent: true, opacity: .35, depthWrite: false, fog: false })); s.scale.set(RR(70, 120), RR(20, 32), 1); const a = RR(0, 6.28), d = RR(150, 260); s.position.set(Math.cos(a) * d, RR(70, 110), Math.sin(a) * d); sc.add(s); W.clouds.push(s); }
