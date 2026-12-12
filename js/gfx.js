@@ -14,7 +14,7 @@ function pickTier() {
   const f = qs.get("q"); if (f && /^(high|med|low)$/.test(f)) return f;
   try { const s = localStorage.getItem("lmg2_q"); if (s && /^(high|med|low)$/.test(s)) return s; } catch (e) {}
   if (coarse) return (navigator.deviceMemory && navigator.deviceMemory <= 3) ? "low" : "med";
-  return "high";
+  return "med"; /* məktəb kompüterləri üçün orta keyfiyyət (yüksək üçün ?q=high) */
 }
 export const TIER = pickTier();
 export const IS_TOUCH = coarse;
