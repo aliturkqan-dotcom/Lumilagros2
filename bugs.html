@@ -1,0 +1,1698 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LUMİLAGROS — Komanda lövhəsi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0630;--bg2:#120a52;--card:#161062;--card2:#1d1780;--line:rgba(160,150,255,.25);--tx:#eef0ff;--mut:#a9b0ee;--cy:#5FE3F5;--go:#F6C04A;--gr:#6EE7B0;--rd:#ff8fa3;--vi:#b9a4ff}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:radial-gradient(900px 500px at 15% -10%,#3a1fa8 0,transparent 60%),radial-gradient(800px 500px at 100% 10%,#0d5a86 0,transparent 55%),var(--bg);min-height:100vh;padding:0 16px 90px}
+.wrap{max-width:860px;margin:0 auto}
+header{display:flex;align-items:center;gap:12px;padding:16px 0 8px}
+header svg{flex:none}
+h1{font-size:1.15rem;margin:0;letter-spacing:.14em;font-weight:800}
+header small{display:block;color:var(--mut);letter-spacing:.04em;font-size:.78rem;margin-top:2px}
+.me{margin-left:auto;text-align:right;font-size:.8rem;color:var(--mut)}
+.me b{color:var(--tx);display:block;font-size:.9rem}
+.me button{background:none;border:0;color:var(--cy);font:inherit;font-size:.76rem;cursor:pointer;padding:2px 0;text-decoration:underline}
+nav{display:flex;gap:6px;margin:10px 0 14px;overflow-x:auto;padding-bottom:2px}
+nav button{flex:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--tx);padding:10px 14px;border-radius:12px;font:600 .88rem Inter,sans-serif;cursor:pointer;min-height:44px}
+nav button.on{background:linear-gradient(135deg,#6a3df0,#2bb6d6);border-color:transparent}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.hello{display:flex;gap:14px;align-items:center}
+.av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:1.1rem;color:#0a0630;background:linear-gradient(135deg,var(--go),#ff9f6b)}
+.chip{display:inline-block;padding:3px 9px;border-radius:20px;font-size:.7rem;font-weight:700;color:#0a0630;margin:2px 4px 2px 0}
+.mut{color:var(--mut)}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:10px}
+.pick button{text-align:left;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--tx);border-radius:12px;padding:10px 12px;font:600 .9rem Inter,sans-serif;cursor:pointer;min-height:56px}
+.pick button:hover{border-color:var(--cy)}
+.pick small{display:block;color:var(--mut);font-weight:400;font-size:.72rem;margin-top:2px}
+label{display:block;font-weight:700;font-size:.82rem;margin:12px 0 5px}
+input[type=text],textarea,select{width:100%;background:#0c0848;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font:500 1rem Inter,sans-serif}
+textarea{min-height:96px;resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{margin:0;font-weight:600}
+.opts input{display:none}
+.opts span{display:inline-block;border:1px solid var(--line);background:rgba(255,255,255,.05);padding:9px 12px;border-radius:12px;cursor:pointer;font-size:.88rem}
+.opts input:checked+span{background:linear-gradient(135deg,#6a3df0,#2bb6d6);border-color:transparent}
+.btn{border:0;border-radius:12px;padding:13px 18px;font:800 .95rem Inter,sans-serif;cursor:pointer;color:#0a0630;background:linear-gradient(135deg,var(--go),#ff9f6b);min-height:46px}
+.btn.g{background:rgba(255,255,255,.1);color:var(--tx);border:1px solid var(--line)}
+.btn.s{padding:8px 12px;min-height:38px;font-size:.82rem}
+.btn:disabled{opacity:.5}
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.flt button{border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--tx);padding:8px 12px;border-radius:20px;font:600 .8rem Inter,sans-serif;cursor:pointer}
+.flt button.on{background:var(--cy);color:#0a0630;border-color:transparent}
+.tk{cursor:pointer}
+.tk h3{margin:4px 0 6px;font-size:1rem;line-height:1.3}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.76rem;color:var(--mut)}
+.no{font-weight:800;color:var(--cy)}
+.pill{padding:3px 9px;border-radius:20px;font-weight:700;font-size:.72rem;border:1px solid var(--line)}
+.st-new{background:rgba(95,227,245,.15);color:var(--cy)}
+.st-doing{background:rgba(246,192,74,.18);color:var(--go)}
+.st-done{background:rgba(110,231,176,.18);color:var(--gr)}
+.st-wont{background:rgba(185,164,255,.18);color:var(--vi)}
+.sev-3{color:var(--rd)}
+.det{display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);white-space:pre-wrap;word-break:break-word;font-size:.92rem;line-height:1.5}
+.open .det{display:block}
+.act{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;white-space:normal}
+.vote{border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--tx);border-radius:20px;padding:6px 11px;font:700 .8rem Inter,sans-serif;cursor:pointer}
+.vote.on{background:var(--go);color:#0a0630;border-color:transparent}
+.note{margin-top:8px;padding:9px 11px;border-radius:10px;background:rgba(110,231,176,.12);border:1px solid rgba(110,231,176,.3);white-space:pre-wrap}
+.banner{padding:11px 13px;border-radius:12px;background:rgba(255,143,163,.15);border:1px solid rgba(255,143,163,.4);margin-bottom:12px;font-size:.88rem;line-height:1.45}
+.banner code{background:rgba(0,0,0,.3);padding:1px 5px;border-radius:5px}
+.ver h3{margin:0 0 6px}
+.ver ul{margin:6px 0 0 18px;padding:0;line-height:1.55}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stats b{display:block;font-size:1.6rem;color:var(--go)}
+.bdg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.bdg div{border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:.82rem;background:rgba(255,255,255,.05)}
+.bdg .off{opacity:.38;filter:grayscale(1)}
+.rank{height:10px;border-radius:6px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px}
+.rank i{display:block;height:100%;background:linear-gradient(90deg,var(--cy),var(--go))}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+td{padding:8px 4px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:800;color:var(--go)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#fff;color:#0a0630;padding:12px 18px;border-radius:14px;font-weight:700;z-index:9;box-shadow:0 6px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center}
+.hide{display:none!important}
+.cnt{font-size:.74rem;opacity:.8;margin-left:4px}
+
+/* ===== proqramçı mühiti (GitHub tünd görünüşü) ===== */
+:root{--bg:#0d1117;--card:#161b22;--card2:#161b22;--line:#30363d;--tx:#e6edf3;--mut:#8b949e;--cy:#58a6ff;--go:#e3b341;--gr:#3fb950;--rd:#f85149;--vi:#bc8cff}
+body{background:#0d1117;background-image:linear-gradient(rgba(88,166,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(88,166,255,.035) 1px,transparent 1px);background-size:32px 32px;padding-top:0}
+.winbar{display:flex;align-items:center;gap:8px;padding:10px 16px;background:#010409;border-bottom:1px solid #30363d;margin:0 -16px;font:600 .78rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#8b949e}
+.winbar i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.winbar span{margin-left:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.winbar b{margin-left:auto;color:#3fb950;font-weight:700;white-space:nowrap}
+h1,.no,.stats b,.term{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.card{background:var(--card);border-radius:8px;box-shadow:none}
+.btn{background:#238636;color:#fff;border:1px solid rgba(240,246,252,.1)}
+.btn.g{background:#21262d;color:var(--tx);border:1px solid #30363d}
+nav button.on{background:#1f6feb;border-color:transparent}
+.opts input:checked+span{background:#1f6feb;border-color:transparent}
+.flt button.on{background:#1f6feb;color:#fff}
+.vote.on{background:#e3b341}
+input[type=text],textarea,select{background:#0d1117}
+.term{background:#010409;border:1px solid #30363d;border-radius:8px;padding:10px 12px;font-size:.76rem;line-height:1.65;color:#8b949e;margin:10px 0 12px;overflow:hidden}
+.term .p{color:#3fb950}.term .h{color:#e3b341}.term .ok{color:#3fb950}.term .nw{color:#58a6ff}.term .tt{color:#e6edf3}
+.lnk{display:flex;gap:8px;align-items:center;margin:8px 0}
+.lnk input{flex:1;font:600 .82rem ui-monospace,Menlo,Consolas,monospace}
+.lnk b{min-width:74px;font-size:.82rem}
+#qrb{background:#fff;padding:10px;border-radius:10px;display:inline-block;line-height:0}
+/* ===== ekran rejimi (proyektor) ===== */
+body.screen{font-size:clamp(14px,1.15vw,26px);padding:0;overflow:hidden}
+body.screen .wrap,body.screen .winbar{display:none}
+#scr{display:grid;grid-template-rows:auto auto 1fr auto;gap:1.1vh;height:100vh;padding:1.6vh 1.8vw}
+.sbar{display:flex;align-items:center;gap:1.4vw}
+.sbar h1{font-size:2rem;letter-spacing:.12em}
+.sbar small{display:block;color:var(--mut);font-size:.9rem;margin-top:3px}
+.live{margin-left:auto;display:flex;align-items:center;gap:1vw;font:700 1rem ui-monospace,Menlo,Consolas,monospace;color:#3fb950}
+.live i{width:.8rem;height:.8rem;background:#f85149;border-radius:50%;display:inline-block;animation:bl 1.2s infinite}
+@keyframes bl{50%{opacity:.2}}
+.join{display:flex;align-items:center;gap:1vw;margin-left:1.4vw;color:var(--mut);font-size:.85rem;text-align:right}
+.join b{display:block;color:var(--tx);font:700 1rem ui-monospace,Menlo,Consolas,monospace}
+.join svg{width:7.2vw;max-width:130px;min-width:90px;height:auto;background:#fff;padding:5px;border-radius:8px;display:block}
+.ctr{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw}
+.ctr div{background:#161b22;border:1px solid #30363d;border-radius:10px;padding:.7vh 1vw;display:flex;align-items:baseline;gap:.8vw}
+.ctr b{font:800 2.4rem ui-monospace,Menlo,Consolas,monospace}
+.ctr span{color:var(--mut);font-size:.95rem}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1vw;min-height:0}
+.col{background:#161b22;border:1px solid #30363d;border-radius:10px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.col h2{margin:0;padding:1vh 1vw;font-size:1.15rem;border-bottom:1px solid #30363d;display:flex;justify-content:space-between}
+.col .its{padding:.9vh .8vw;display:flex;flex-direction:column;gap:.9vh;overflow:hidden}
+.it{background:#0d1117;border:1px solid #30363d;border-left:5px solid var(--cy);border-radius:8px;padding:1.3vh 1vw;font-size:1.3rem;line-height:1.3}
+.it.c-doing{border-left-color:#e3b341}.it.c-done{border-left-color:#3fb950}
+.it .m{color:var(--mut);font-size:.95rem;margin-top:5px}
+.it .no{color:var(--cy);margin-right:.4rem}
+.it.fresh{animation:fr 2.2s ease-out}
+@keyframes fr{0%{background:#1f6feb;transform:scale(1.04)}100%{background:#0d1117;transform:none}}
+#scr .term{margin:0;font-size:.95rem;line-height:1.55;max-height:22vh}
+.hint{position:fixed;right:14px;bottom:8px;font-size:.7rem;color:#484f58}
+
+/* ===== kod redaktoru ===== */
+.modes{display:flex;gap:6px;margin-bottom:10px}
+.modes button{border:1px solid var(--line);background:#21262d;color:var(--tx);padding:9px 14px;border-radius:8px;font:700 .85rem Inter,sans-serif;cursor:pointer;min-height:42px}
+.modes button.on{background:#1f6feb;border-color:transparent}
+.ed{border:1px solid #30363d;border-radius:8px;overflow:hidden;background:#0d1117;margin-top:10px}
+.edbar{display:flex;justify-content:space-between;gap:8px;padding:7px 12px;background:#161b22;border-bottom:1px solid #30363d;font:600 .75rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#8b949e}
+.edwrap{display:flex;font:500 .88rem/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.gut{padding:10px 8px 10px 12px;text-align:right;color:#484f58;user-select:none;white-space:pre;border-right:1px solid #21262d;min-width:2.4em}
+.edbox{position:relative;flex:1;min-width:0}
+.edbox pre,.edbox textarea{margin:0;padding:10px 12px;font:inherit;white-space:pre;border:0;width:100%;box-sizing:border-box;tab-size:2}
+.edbox pre{position:absolute;inset:0;overflow:hidden;color:#e6edf3;pointer-events:none}
+.edbox textarea{position:relative;display:block;background:transparent;color:transparent;caret-color:#fff;resize:none;outline:none;overflow-x:auto;overflow-y:hidden;min-height:300px;-webkit-text-fill-color:transparent}
+.edbox textarea::selection{background:rgba(31,111,235,.45);-webkit-text-fill-color:transparent}
+#hl .c{color:#8b949e;font-style:italic}#hl .k{color:#7ee787}#hl .s{color:#a5d6ff}#hl .n{color:#ffa657}#hl .t{color:#d2a8ff}
+.prob{border-top:1px solid #30363d;padding:8px 12px;font:600 .78rem/1.6 ui-monospace,Menlo,Consolas,monospace;background:#010409;min-height:2.6em}
+.prob .er{color:#f85149}.prob .wr{color:#e3b341}.prob .ok{color:#3fb950}
+.snip{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;align-items:center}
+.snip button,.snip select{border:1px solid var(--line);background:#21262d;color:var(--tx);padding:7px 10px;border-radius:8px;font:600 .78rem ui-monospace,Menlo,Consolas,monospace;cursor:pointer;min-height:36px}
+.snip b{font:700 .74rem ui-monospace,Menlo,Consolas,monospace;color:#8b949e;margin-left:4px}
+.det{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="winbar"><i style="background:#ff5f56"></i><i style="background:#ffbd2e"></i><i style="background:#27c93f"></i><span>lumilagros — komanda-lövhəsi · issues</span><b>● main</b></div>
+<div class="wrap">
+<header>
+  <svg viewBox="0 0 64 64" width="42" height="42" aria-hidden="true"><polygon points="32,4 52,26 32,60 12,26" fill="#0E1A4A"/><polygon points="32,4 42,26 32,60 22,26" fill="#2BB6D6"/><line x1="12" y1="26" x2="52" y2="26" stroke="#F6C04A" stroke-width="2.5"/></svg>
+  <div><h1>LUMİLAGROS</h1><small>Komanda lövhəsi · 8İ proqramçı masası</small></div>
+  <div class="me hide" id="me"><b id="meN"></b><span id="meR"></span><br><button id="chg">Başqa adla gir</button></div>
+</header>
+
+<div id="banner"></div>
+<div class="term" id="term"></div>
+
+<section id="login" class="card hide">
+  <h2 style="margin:0 0 4px">Salam, komanda! 👋</h2>
+  <div class="mut">Bura layihənin <b>iş masasıdır</b>. Oyunda tapdığın xətanı, təklifi və ya yanlış sualı bura yaz. Hər bildiriş nömrə alır, mərhələ-mərhələ düzəldilir və səni layihə tarixçəsində yazılır. Adını seç:</div>
+  <div class="pick" id="pick"></div>
+</section>
+
+<main id="app" class="hide">
+  <nav id="nav">
+    <button data-t="board" class="on">📋 Lövhə</button>
+    <button data-t="new">➕ Yeni bildiriş</button>
+    <button data-t="ver">🚀 Versiyalar</button>
+    <button data-t="mine">🏅 Mənim səhifəm</button>
+    <button data-t="teach" class="hide" id="navT">🎓 Müəllim</button>
+  </nav>
+
+  <div id="t-board">
+    <div class="flt" id="fst"></div>
+    <div id="list"></div>
+  </div>
+
+  <div id="t-new" class="hide">
+    <div class="modes"><button id="mC" class="on">⌨ Kod rejimi</button><button id="mF">📝 Sadə forma</button></div>
+    <div class="card" id="codeCard">
+      <h2 style="margin:0">Bildirişi kod kimi yaz</h2>
+      <div class="mut" style="font-size:.85rem;margin-top:4px;line-height:1.5">Proqramçılar xətanı belə yazır: hər sətir bir <b>açar: dəyər</b>. <code>#</code> ilə başlayan sətir şərhdir. Aşağıdakı düymələr sətirləri özü dəyişir, ya da özün yaz. Hazır olanda <b>Ctrl+Enter</b> və ya <b>commit &amp; push</b>.</div>
+      <div class="ed">
+        <div class="edbar"><span id="edFile">issue-new.yml</span><span id="edInfo"></span></div>
+        <div class="edwrap"><div class="gut" id="gut"></div><div class="edbox"><pre id="hl" aria-hidden="true"></pre><textarea id="ed" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off"></textarea></div></div>
+        <div class="prob" id="prob"></div>
+      </div>
+      <div class="snip" id="snip"></div>
+      <button class="btn" id="commit">⬆ git commit &amp; push</button>
+      <div class="term" id="push" style="display:none;margin-top:12px"></div>
+    </div>
+    <div class="card hide" id="formCard">
+      <h2 style="margin:0">Yeni bildiriş</h2>
+      <div class="mut" style="font-size:.85rem;margin-top:4px">Nə qədər dəqiq yazsan, proqramçı bir o qədər tez düzəldər. Heç kim cəzalanmır, xəta tapmaq komandaya kömək edir. 🙌</div>
+      <label>Nə tapdın?</label>
+      <div class="opts" id="fk"></div>
+      <label for="fw">Haradadır?</label>
+      <select id="fw"></select>
+      <label>Nə qədər vacibdir?</label>
+      <div class="opts" id="fs"></div>
+      <label for="ft">Qısa başlıq <span class="mut" id="ftc"></span></label>
+      <input type="text" id="ft" maxlength="90" placeholder="Məs: Körpü sualında cavab düz yazılsa da qəbul etmir">
+      <label for="fd">Nə baş verdi? Necə təkrar etmək olar?</label>
+      <textarea id="fd" maxlength="700" placeholder="1) Körpüyə getdim  2) 36 yazdım  3) 'Səhvdir' dedi, amma cavab 36-dır..."></textarea>
+      <label>Hansı cihazda?</label>
+      <div class="opts" id="fv"></div>
+      <div style="margin-top:16px"><button class="btn" id="send">📨 Göndər</button></div>
+    </div>
+  </div>
+
+  <div id="t-ver" class="hide"></div>
+
+  <div id="t-mine" class="hide"></div>
+
+  <div id="t-teach" class="hide">
+    <div class="card">
+      <h2 style="margin:0 0 6px">Linklər</h2>
+      <div class="lnk"><b>Şagird</b><input type="text" id="lS" readonly><button class="btn g s" data-cp="lS">Kopyala</button></div>
+      <div class="lnk"><b>Müəllim</b><input type="text" id="lT" readonly><button class="btn g s" data-cp="lT">Kopyala</button></div>
+      <div class="lnk"><b>Ekran</b><input type="text" id="lE" readonly><button class="btn g s" data-cp="lE">Kopyala</button></div>
+      <div class="mut" style="font-size:.82rem;margin:6px 0 10px">Şagird linkini sinfə ver. Ekran linkini proyektorda aç (F11 tam ekran). Müəllim linkini özündə saxla.</div>
+      <div id="qrb"></div>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 6px">Video üçün nümunələr</h2>
+      <div class="mut" style="font-size:.85rem">Boş lövhə çəkiliş üçün zəif görünür. Düymə 6 nümunə bildiriş əlavə edir. Onlar real şagirdin adı ilə yox, “Nümunə” adı ilə yazılır və üstündə “nümunə” nişanı olur. Çəkilişdən sonra bir basışla silinir.</div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="seed">➕ Nümunə bildirişlər əlavə et</button><button class="btn g" id="unseed">🗑 Nümunələri sil</button></div>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 6px">Müəllim paneli</h2>
+      <div class="mut" style="font-size:.85rem">Açıq bildirişləri mətn kimi kopyala və Claude-a yapışdır, o da düzəldilməli yerləri tapıb düzəltsin.</div>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="cp">📋 Açıq bildirişləri kopyala</button>
+        <button class="btn g" id="cpAll">Hamısını kopyala</button>
+      </div>
+      <textarea id="cpOut" style="margin-top:12px;min-height:160px" readonly placeholder="Burada siyahı görünəcək"></textarea>
+    </div>
+  </div>
+</main>
+</div>
+<div id="scr" class="hide">
+  <div class="sbar">
+    <svg viewBox="0 0 64 64" width="54" height="54" aria-hidden="true"><polygon points="32,4 52,26 32,60 12,26" fill="#0E1A4A"/><polygon points="32,4 42,26 32,60 22,26" fill="#58a6ff"/><line x1="12" y1="26" x2="52" y2="26" stroke="#F6C04A" stroke-width="2.5"/></svg>
+    <div><h1>LUMİLAGROS</h1><small>8İ komandası · canlı proqramçı lövhəsi</small></div>
+    <div class="live"><i></i><span>CANLI</span><span id="clk"></span></div>
+    <div class="join"><div>Bildiriş yaz:<b id="jl"></b></div><div id="jq"></div></div>
+  </div>
+  <div class="ctr" id="ctr"></div>
+  <div class="cols">
+    <div class="col"><h2><span>🆕 Yeni</span><span id="n1"></span></h2><div class="its" id="c1"></div></div>
+    <div class="col"><h2><span>🔧 İşlənir</span><span id="n2"></span></h2><div class="its" id="c2"></div></div>
+    <div class="col"><h2><span>✅ Düzəldildi</span><span id="n3"></span></h2><div class="its" id="c3"></div></div>
+  </div>
+  <div class="term" id="term2"></div>
+</div>
+<div class="hint hide" id="hint">🔊 səs üçün bir dəfə klikləyin</div>
+<div class="toast hide" id="toast"></div>
+
+<script>
+(()=>{
+"use strict";
+const DB="https://lumilagros-e3ab6-default-rtdb.europe-west1.firebasedatabase.app";
+const TEACHER=(location.hash||"").indexOf("muellim")>=0;
+const $=id=>document.getElementById(id);
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const ROLES={s:["sual müəllifi","#5FE3F5"],e:["ekspert","#F6B93B"],v:["video kadr planı","#FF8FB1"],d:["dizayner","#C9A2FF"],t:["oyun testeri","#6EE7B0"],p:["proqramçı","#FF9F6B"],q:["sual qəbul edən","#9DB7FF"],g:["fəxri qonaq","#E3E8FF"]};
+const TEAM=[["gulay","Gülay","Abbasquliyeva","se"],["ramal","Ramal","Məmmədov","tp"],["mircavad","Mircavad","Abbasov","se"],["mehdi","Mehdi","Əliyev","t"],["dilsad","Dilşad","Zülfüqarova","vp"],["elay","Elay","Şirin","edq"],["elturan","Elturan","Həsənli","t"],["tunar","Tunar","Xəlilli","p"],["emil","Emil","Səfəraliyev","se"],["hamze","Həmzə","Niyazlı","ed"],["zeyneb","Zeynəb","Kazımlı","vd"],["serxan","Sərxan","Bağırlı","sed"],["meryem","Məryəm","Əhmədli","d"],["aylin","Aylin","Hüseynova","sdq"],["nurlan","Nurlan","Cəfərli","et"],["turan","Turan","Xəlilli","se"],["zehra","Zəhra","Cəlilova","sd"],["yusif","Yusif","Rüstəmli","g"],["ibrahim","İbrahim","Sadıqov","tp"],["mehemmed","Məhəmməd","Həsənli","t"]].map(([id,a,b,r])=>({id,a,b,n:a+" "+b,r:r.replace(/ /g,"").split("")}));
+const byId=Object.fromEntries(TEAM.map(p=>[p.id,p]));
+const KINDS=[["bug","🐞 Xəta"],["q","❓ Sual səhvi"],["idea","💡 Təklif"],["look","🎨 Görünüş"],["perf","⚡ Yavaşlayır"]];
+const KL=Object.fromEntries(KINDS);
+const PLACES=["Giriş / ad yazmaq","Plaza (mərkəz)","Kristal bağı","Körpü","Güzgü","Dişli çarx","Göl","Qüllə / final","Yarış cədvəli","Telefon düymələri","Əl yelləmə","Meşə","Müəllim paneli","Digər"];
+const SEV=[["1","Kiçik"],["2","Orta"],["3","Çox vacib"]];
+const STAT={new:"🆕 Yeni",doing:"🔧 İşlənir",done:"✅ Düzəldildi",wont:"💬 İzahla bağlandı"};
+const CHANGELOG=[
+ {v:"v10",d:"24 noyabr",items:["Həll olunmuş sual təkrar açılmır, ona görə təkrar xal da verilmir","👋 Əl yelləmə düyməsi (kompüterdə G): personaj dönüb ekrana baxır və əl yelləyir","Müəllim paneli: “Hamı salam versin” düyməsi","Sirli meşə: boş sahələr dolur, cığırlar açıq qalır"]},
+ {v:"v9",d:"21 noyabr",items:["Müəllim şagirdi və ya hamını otaqdan çıxara bilir","Yeni giriş animasiyası (intro)"]},
+ {v:"v8",d:"noyabr",items:["5 mərhələ, Yarış cədvəli, qüllə finalı və birgə final","20 nəfərə qədər canlı otaq"]}
+];
+let ME=null,ISS={},TAB="board",FST="all",OPEN={},lastSend=0,errShown=false;
+try{ME=localStorage.getItem("lmg_me")}catch(e){}
+if(ME&&!byId[ME])ME=null;
+function toast(m){const t=$("toast");t.textContent=m;t.classList.remove("hide");clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add("hide"),2600)}
+function ago(ts){const s=Math.max(0,(Date.now()-ts)/1000);if(s<60)return"indicə";if(s<3600)return Math.floor(s/60)+" dəq əvvəl";if(s<86400)return Math.floor(s/3600)+" saat əvvəl";return Math.floor(s/86400)+" gün əvvəl"}
+function chips(p,small){const f=document.createDocumentFragment();p.r.forEach(k=>{const c=el("span","chip",ROLES[k][0]);c.style.background=ROLES[k][1];f.appendChild(c)});return f}
+async function api(method,path,body){const r=await fetch(DB+path+".json",{method,headers:body!==undefined?{"Content-Type":"application/json"}:{},body:body!==undefined?JSON.stringify(body):undefined});if(!r.ok){const e=new Error("HTTP "+r.status);e.status=r.status;throw e}return r.json()}
+function banner(msg){const b=$("banner");b.textContent="";if(!msg)return;const d=el("div","banner");d.append(msg);b.appendChild(d)}
+function showErr(e){if(e&&(e.status===401||e.status===403)){banner("Verilənlər bazasına yazmaq icazəsi yoxdur. Müəllim Firebase qaydalarına issues yolunu əlavə etməlidir.")}else{banner("Bağlantı yoxdur. İnternetə baxın, səhifə özü təkrar yoxlayacaq.")}}
+/* ---------- data ---------- */
+async function load(){try{const d=await api("GET","/issues");ISS=d||{};banner("");render()}catch(e){showErr(e)}}
+function list(){return Object.entries(ISS).map(([k,v])=>Object.assign({k},v)).filter(x=>x&&x.t).sort((a,b)=>(b.c||0)-(a.c||0))}
+/* ---------- login ---------- */
+function drawLogin(){const g=$("pick");g.textContent="";TEAM.forEach(p=>{const b=el("button");b.append(document.createTextNode(p.n));const s=el("small");s.append(chips(p));b.appendChild(s);b.onclick=()=>{ME=p.id;try{localStorage.setItem("lmg_me",ME)}catch(e){}start()};g.appendChild(b)})}
+function start(){$("login").classList.add("hide");$("app").classList.remove("hide");const p=byId[ME];$("me").classList.remove("hide");$("meN").textContent=p.n;$("meR").textContent="";$("meR").appendChild(chips(p));if(TEACHER)$("navT").classList.remove("hide");render()}
+$("chg").onclick=()=>{try{localStorage.removeItem("lmg_me")}catch(e){}ME=null;$("app").classList.add("hide");$("me").classList.add("hide");$("login").classList.remove("hide")};
+/* ---------- tabs ---------- */
+$("nav").onclick=e=>{const b=e.target.closest("button");if(!b)return;TAB=b.dataset.t;render()};
+/* ---------- board ---------- */
+function drawBoard(){
+  const all=list();const f=$("fst");f.textContent="";
+  [["all","Hamısı"],["new","🆕 Yeni"],["doing","🔧 İşlənir"],["done","✅ Düzəldildi"],["wont","💬 İzahla bağlandı"]].forEach(([k,t])=>{const n=k==="all"?all.length:all.filter(x=>(x.st||"new")===k).length;const b=el("button",FST===k?"on":"",t+" ("+n+")");b.onclick=()=>{FST=k;drawBoard()};f.appendChild(b)});
+  const L=$("list");L.textContent="";const items=all.filter(x=>FST==="all"||(x.st||"new")===FST);
+  if(!items.length){const c=el("div","card mut","Burada hələ bildiriş yoxdur. İlk xətanı tapan sən ol! 🐞");L.appendChild(c);return}
+  items.forEach(x=>{const st=x.st||"new",au=byId[x.u]||{n:x.n||"?",a:"?",r:[]};
+   const c=el("div","card tk"+(OPEN[x.k]?" open":""));
+   const r1=el("div","row");const no=el("span","no","#"+(x.no||"?"));r1.append(no,el("span","pill st-"+st,STAT[st]||st),el("span","pill",KL[x.k2]||KL[x.kd]||""));
+   const kd=KINDS.find(z=>z[0]===x.kd);r1.lastChild.textContent=kd?kd[1]:"";
+   if(x.s==="3")r1.append(el("span","pill sev-3","Çox vacib"));if(x.demo)r1.append(el("span","pill","nümunə"));
+   c.appendChild(r1);c.appendChild(el("h3","",x.t));
+   const r2=el("div","row");const av=el("span","av",(au.a||"?")[0]);av.style.cssText="width:24px;height:24px;font-size:.72rem";r2.append(av,el("span","",au.n),el("span","","· "+ago(x.c||0)),el("span","","· "+(x.w||"")),el("span","","· "+(x.dv==="tel"?"📱":"💻")));c.appendChild(r2);
+   const det=el("div","det");det.textContent=x.d||"(təsvir yoxdur)";c.appendChild(det);
+   if(x.note){const n=el("div","note");n.textContent="🛠 Proqramçı qeydi: "+x.note;c.appendChild(n)}
+   if(st==="done"&&au.n)c.appendChild(Object.assign(el("div","mut"),{textContent:"🎉 Bu xətanı tapdığına görə təşəkkür, "+au.a+"!"}));
+   const act=el("div","act");const votes=x.vt?Object.keys(x.vt).length:0;const mine=x.vt&&x.vt[ME];
+   const vb=el("button","vote"+(mine?" on":""),"👍 Mən də gördüm ("+votes+")");vb.onclick=ev=>{ev.stopPropagation();vote(x)};act.appendChild(vb);
+   if(TEACHER){["new","doing","done","wont"].forEach(s=>{const b=el("button","btn g s",STAT[s]);b.onclick=ev=>{ev.stopPropagation();setStatus(x,s)};act.appendChild(b)});
+    const nb=el("button","btn g s","✍ Qeyd");nb.onclick=ev=>{ev.stopPropagation();const v=prompt("Qısa qeyd (necə düzəldildi / niyə düzəlmir):",x.note||"");if(v!==null)patch(x,{note:v.slice(0,300)})};act.appendChild(nb);
+    const db=el("button","btn g s","🗑 Sil");db.onclick=async ev=>{ev.stopPropagation();if(confirm("Silinsin?")){try{await api("DELETE","/issues/"+x.k);delete ISS[x.k];render()}catch(e){showErr(e)}}};act.appendChild(db)}
+   det.parentNode.appendChild(act);act.classList.add("hide");if(OPEN[x.k])act.classList.remove("hide");
+   c.onclick=()=>{OPEN[x.k]=!OPEN[x.k];drawBoard()};L.appendChild(c)})}
+async function patch(x,o){try{await api("PATCH","/issues/"+x.k,o);Object.assign(ISS[x.k],o);render()}catch(e){showErr(e)}}
+async function setStatus(x,s){const o={st:s};if(s==="done")o.fx=Date.now();await patch(x,o)}
+async function vote(x){if(!ME)return;try{if(x.vt&&x.vt[ME]){await api("DELETE","/issues/"+x.k+"/vt/"+ME);delete ISS[x.k].vt[ME]}else{await api("PUT","/issues/"+x.k+"/vt/"+ME,1);(ISS[x.k].vt=ISS[x.k].vt||{})[ME]=1}render()}catch(e){showErr(e)}}
+/* ---------- form ---------- */
+function radios(box,name,arr,def){box.textContent="";arr.forEach(([v,t],i)=>{const l=el("label");const inp=el("input");inp.type="radio";inp.name=name;inp.value=v;if(v===def||(!def&&i===0))inp.checked=true;const s=el("span","",t);l.append(inp,s);box.appendChild(l)})}
+function initForm(){radios($("fk"),"kd",KINDS,"bug");radios($("fs"),"sv",SEV,"2");radios($("fv"),"dv",[["tel","📱 Telefon"],["komp","💻 Kompüter"]],/Mobi|Android|iPhone/i.test(navigator.userAgent)?"tel":"komp");const s=$("fw");PLACES.forEach(p=>s.appendChild(new Option(p,p)));
+ $("ft").oninput=()=>{$("ftc").textContent=$("ft").value.length+"/90"};
+ $("send").onclick=async()=>{
+  const t=$("ft").value.trim(),d=$("fd").value.trim();
+  if(t.length<6){toast("Başlıq bir az uzun olsun (ən azı 6 hərf)");return}
+  if(Date.now()-lastSend<15000){toast("Bir az gözlə, sonra yenisini göndər 🙂");return}
+  const rd=n=>document.querySelector('input[name="'+n+'"]:checked').value;
+  const no=list().reduce((m,x)=>Math.max(m,x.no||0),0)+1;
+  const o={t,d,kd:rd("kd"),s:rd("sv"),dv:rd("dv"),w:$("fw").value,u:ME,n:byId[ME].n,c:Date.now(),st:"new",no};
+  $("send").disabled=true;
+  try{const r=await api("POST","/issues",o);ISS[r.name]=o;lastSend=Date.now();$("ft").value="";$("fd").value="";$("ftc").textContent="";toast("Göndərildi! Bildirişin #"+no+" nömrəsini aldı 🎉");TAB="board";FST="all";render()}catch(e){showErr(e);toast("Göndərilmədi, bir az sonra yenə yoxla")}
+  $("send").disabled=false}}
+/* ---------- kod redaktoru ---------- */
+const KMAP={bug:"bug","xəta":"bug",xeta:"bug",sual:"q","sual səhvi":"q",q:"q","təklif":"idea",teklif:"idea",idea:"idea","görünüş":"look",gorunus:"look",look:"look","yavaş":"perf",yavas:"perf",perf:"perf"};
+const SMAP={"1":"1","2":"2","3":"3","kiçik":"1","orta":"2","vacib":"3","çox vacib":"3"};
+const DMAP={telefon:"tel",tel:"tel","kompüter":"komp",komputer:"komp",komp:"komp",pc:"komp"};
+const PLACEHOLDER="Qısa başlıq bura yaz";
+const lc=x=>String(x).toLocaleLowerCase("az").trim();
+function template(){const dv=/Mobi|Android|iPhone/i.test(navigator.userAgent)?"telefon":"kompüter";return "# Yeni bildiriş · LUMİLAGROS\n# Sətirləri doldur. # ilə başlayanlar şərhdir.\ntype: bug        # bug | sual | təklif | görünüş | yavaş\nplace: Digər     # Plaza, Kristal bağı, Körpü, Güzgü, Dişli çarx, Göl, Qüllə, Meşə...\nseverity: 2      # 1 kiçik · 2 orta · 3 çox vacib\ndevice: "+dv+"   # telefon | kompüter\ntitle: \""+PLACEHOLDER+"\"\nsteps: |\n  1. Haraya getdim\n  2. Nə etdim\nexpected: \"Nə olmalı idi\"\nactual: \"Nə baş verdi\"\n"}
+function esc(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function highlight(src){return src.split("\n").map(l=>{if(/^\s*#/.test(l))return '<span class="c">'+esc(l)+"</span>";const m=l.match(/^([a-z_]+)(:)(.*)$/);if(m){let v=m[3],cm="";const q=v.match(/^(\s*"[^"]*")(.*)$/);if(q){v=q[1];cm=q[2]}else{const c=v.match(/^(.*?)(\s+#.*)$/);if(c){v=c[1];cm=c[2]}}
+ let vh=esc(v);vh=vh.replace(/(&quot;|")([^"]*)(")/,'<span class="s">"$2"</span>');if(!/"/.test(v)){vh=vh.replace(/^(\s*)(\d+)(\s*)$/,'$1<span class="n">$2</span>$3').replace(/^(\s*)([^\s|][^\n]*?)(\s*)$/,(a,b,c,d)=>/<span/.test(a)?a:b+'<span class="t">'+c+"</span>"+d)}
+ return '<span class="k">'+m[1]+"</span>"+m[2]+vh+(cm?'<span class="c">'+esc(cm)+"</span>":"")}
+ return esc(l)}).join("\n")}
+function parse(src){const L=src.split("\n"),F={},line={},probs=[];let i=0;
+ while(i<L.length){const l=L[i];const m=l.match(/^([a-zA-Z_]+):(.*)$/);if(!m){if(l.trim()&&!/^\s*#/.test(l)&&!/^\s/.test(l))probs.push(["er",i+1,"sətir başa düşülmür (açar: dəyər formatında yaz)"]);i++;continue}
+  const k=m[1].toLowerCase();let v=m[2].trim();if(k in F)probs.push(["wr",i+1,"“"+k+"” iki dəfə yazılıb, sonuncu götürülür"]);line[k]=i+1;
+  if(/^\|/.test(v)){const b=[];i++;while(i<L.length&&(/^\s/.test(L[i])||!L[i].trim())){b.push(L[i].replace(/^ {1,2}/,""));i++}F[k]=b.join("\n").trim();continue}
+  const q=v.match(/^"([^"]*)"/);if(q)v=q[1];else v=v.replace(/\s+#.*$/,"").trim();F[k]=v;i++}
+ const KNOWN=["type","place","severity","device","title","steps","expected","actual"];Object.keys(F).forEach(k=>{if(!KNOWN.includes(k))probs.push(["wr",line[k],"naməlum açar “"+k+"”, yazılmayacaq"])});
+ const o={};
+ if(!F.type)probs.push(["er",1,"type yoxdur"]);else{o.kd=KMAP[lc(F.type)];if(!o.kd)probs.push(["er",line.type,"type “"+F.type+"” tanınmır (bug | sual | təklif | görünüş | yavaş)"])}
+ if(F.place){const p=lc(F.place);const hit=PLACES.find(z=>lc(z)===p)||PLACES.find(z=>lc(z).startsWith(p)||p.startsWith(lc(z).split(" ")[0])&&p.length>2);if(hit)o.w=hit;else{o.w="Digər";probs.push(["wr",line.place,"place “"+F.place+"” siyahıda yoxdur, “Digər” yazılacaq"])}}else o.w="Digər";
+ if(!F.severity)o.s="2";else{o.s=SMAP[lc(F.severity)];if(!o.s)probs.push(["er",line.severity,"severity 1, 2 və ya 3 olmalıdır"])}
+ if(!F.device)o.dv=/Mobi|Android|iPhone/i.test(navigator.userAgent)?"tel":"komp";else{o.dv=DMAP[lc(F.device)];if(!o.dv)probs.push(["er",line.device,"device “telefon” və ya “kompüter” olmalıdır"])}
+ const t=(F.title||"").trim();if(!t||t===PLACEHOLDER)probs.push(["er",line.title||1,"title boşdur, qısa başlıq yaz"]);else if(t.length<6)probs.push(["er",line.title,"title çox qısadır (ən azı 6 hərf)"]);else if(t.length>90)probs.push(["er",line.title,"title 90 hərfdən uzundur"]);o.t=t;
+ const parts=[];if(F.steps&&!/^1\. Haraya getdim\n2\. Nə etdim$/.test(F.steps))parts.push("steps: |\n  "+F.steps.replace(/\n/g,"\n  "));if(F.expected&&F.expected!=="Nə olmalı idi")parts.push("expected: "+F.expected);if(F.actual&&F.actual!=="Nə baş verdi")parts.push("actual: "+F.actual);
+ o.d=parts.join("\n").slice(0,700);if(!o.d)probs.push(["wr",line.steps||1,"steps / expected / actual boşdur, proqramçıya çətin olacaq"]);
+ return {o,probs}}
+function setKey(k,v){const ed=$("ed");ed.value=ed.value.split("\n").map(l=>{const m=l.match(new RegExp("^("+k+":\\s*)(.*?)(\\s+#.*)?$"));return m?m[1]+v+(m[3]||""):l}).join("\n");codeUpdate()}
+function codeUpdate(){const ed=$("ed"),v=ed.value;$("hl").innerHTML=highlight(v)+"\n ";const n=v.split("\n").length;$("gut").textContent=Array.from({length:n+1},(_,i)=>i+1).join("\n");ed.style.height="auto";ed.style.height=Math.max(300,ed.scrollHeight)+"px";$("edInfo").textContent=n+" sətir · UTF-8";
+ const {probs}=parse(v);const P=$("prob");P.textContent="";const er=probs.filter(p=>p[0]==="er");if(!probs.length){P.appendChild(el("div","ok","✓ 0 problem: commit üçün hazırdır"))}else{probs.slice(0,6).forEach(p=>P.appendChild(el("div",p[0],(p[0]==="er"?"✖ ":"⚠ ")+"sətir "+p[1]+": "+p[2])))}$("commit").disabled=er.length>0}
+async function commitCode(){const {o,probs}=parse($("ed").value);if(probs.some(p=>p[0]==="er"))return;if(Date.now()-lastSend<15000){toast("Bir az gözlə, sonra yenisini göndər 🙂");return}
+ const no=list().reduce((m,x)=>Math.max(m,x.no||0),0)+1;Object.assign(o,{u:ME,n:byId[ME].n,c:Date.now(),st:"new",no});$("commit").disabled=true;
+ try{const r=await api("POST","/issues",o);ISS[r.name]=o;lastSend=Date.now();const h=hsh(r.name),T=$("push");T.style.display="block";T.textContent="";
+  const lines=[["p","$ git add issue-"+no+".yml"],["p","$ git commit -m \"#"+no+": "+o.t.slice(0,50)+"\""],["t","[main "+h+"] #"+no+": "+o.t.slice(0,50)],["t"," 1 file changed, "+(o.d.split("\n").length+1)+" insertions(+)"],["p","$ git push origin main"],["ok","✓ bildiriş #"+no+" lövhəyə göndərildi. Sən artıq proqramçısan! 🚀"]];
+  for(const [c,t] of lines){const d=el("div",c==="p"?"p":c==="ok"?"ok":"tt",t);T.appendChild(d);await new Promise(r=>setTimeout(r,380))}
+  setTimeout(()=>{$("ed").value=template();codeUpdate();T.style.display="none";TAB="board";FST="all";render()},1400)}
+ catch(e){showErr(e);toast("Göndərilmədi, bir az sonra yenə yoxla");$("commit").disabled=false}}
+function setMode(m){try{localStorage.setItem("lmg_mode",m)}catch(e){}$("codeCard").classList.toggle("hide",m!=="code");$("formCard").classList.toggle("hide",m==="code");$("mC").classList.toggle("on",m==="code");$("mF").classList.toggle("on",m!=="code")}
+function initCode(){const ed=$("ed");ed.value=template();
+ const S=$("snip");[["bug","🐞 bug"],["sual","❓ sual"],["təklif","💡 təklif"],["görünüş","🎨 görünüş"],["yavaş","⚡ yavaş"]].forEach(([v,t])=>{const b=el("button","",t);b.onclick=()=>setKey("type",v);S.appendChild(b)});
+ S.appendChild(el("b","","severity"));["1","2","3"].forEach(v=>{const b=el("button","",v);b.onclick=()=>setKey("severity",v);S.appendChild(b)});
+ const sel=el("select");sel.appendChild(new Option("place ▾",""));PLACES.forEach(p=>sel.appendChild(new Option(p,p)));sel.onchange=()=>{if(sel.value)setKey("place",sel.value);sel.value=""};S.appendChild(sel);
+ ed.oninput=codeUpdate;ed.onscroll=()=>{$("hl").scrollLeft=ed.scrollLeft};
+ ed.onkeydown=e=>{if(e.key==="Tab"){e.preventDefault();const a=ed.selectionStart;ed.value=ed.value.slice(0,a)+"  "+ed.value.slice(ed.selectionEnd);ed.selectionStart=ed.selectionEnd=a+2;codeUpdate()}else if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();commitCode()}};
+ $("commit").onclick=commitCode;$("mC").onclick=()=>setMode("code");$("mF").onclick=()=>setMode("form");
+ let m="code";try{m=localStorage.getItem("lmg_mode")||"code"}catch(e){}setMode(m);codeUpdate()}
+/* ---------- versions ---------- */
+function drawVer(){const b=$("t-ver");b.textContent="";
+ const fixed=list().filter(x=>x.st==="done").sort((a,b)=>(b.fx||0)-(a.fx||0));
+ if(fixed.length){const c=el("div","card ver");c.appendChild(el("h3","","🛠 Komandanın düzəltdikləri"));const u=el("ul");fixed.slice(0,15).forEach(x=>{const a=byId[x.u];u.appendChild(el("li","","#"+(x.no||"?")+" · "+x.t+" — tapdı: "+(a?a.n:"?")))});c.appendChild(u);b.appendChild(c)}
+ CHANGELOG.forEach(r=>{const c=el("div","card ver");c.appendChild(el("h3","",r.v+" · "+r.d));const u=el("ul");r.items.forEach(i=>u.appendChild(el("li","",i)));c.appendChild(u);b.appendChild(c)})}
+/* ---------- mine ---------- */
+function score(id,all){const mineL=all.filter(x=>x.u===id);return mineL.length+3*mineL.filter(x=>x.st==="done").length}
+function drawMine(){const b=$("t-mine");b.textContent="";const all=list(),p=byId[ME],mineL=all.filter(x=>x.u===ME),fx=mineL.filter(x=>x.st==="done").length,vt=mineL.reduce((s,x)=>s+(x.vt?Object.keys(x.vt).length:0),0),sc=mineL.length+3*fx;
+ const lv=sc>=20?["Senior","🏆"]:sc>=10?["Middle","🥇"]:sc>=4?["Junior","🥈"]:["Stajyor","🥉"];const nx=sc>=20?20:sc>=10?20:sc>=4?10:4,pr=Math.min(100,sc/nx*100);
+ const h=el("div","card");const hh=el("div","hello");const av=el("div","av",p.a[0]);const w=el("div");w.append(Object.assign(el("div"),{innerHTML:""}));const n=el("b","",p.n);n.style.fontSize="1.1rem";w.append(n,el("br"),chips(p));hh.append(av,w);h.appendChild(hh);
+ const rk=el("div","");rk.style.marginTop="12px";rk.append(el("div","",lv[1]+" Səviyyən: "+lv[0]+" · "+sc+" xal"));const bar=el("div","rank");const ii=el("i");ii.style.width=pr+"%";bar.appendChild(ii);rk.appendChild(bar);h.appendChild(rk);b.appendChild(h);
+ const st=el("div","card stats");[[mineL.length,"bildiriş"],[fx,"düzəldilən"],[vt,"“mən də gördüm”"]].forEach(([a,t])=>{const d=el("div");d.append(el("b","",a),el("span","mut",t));st.appendChild(d)});b.appendChild(st);
+ const bd=el("div","card");bd.appendChild(el("b","","Nişanlar"));const bx=el("div","bdg");[[mineL.length>=1,"🐞 İlk ovçu","1 bildiriş"],[mineL.length>=5,"🔍 Müfəttiş","5 bildiriş"],[fx>=1,"🛠 Proqramçı seçimi","1 düzəliş"],[fx>=3,"🚀 Baş test","3 düzəliş"],[vt>=5,"📣 Səsi eşidilən","5 dəstək"]].forEach(([ok,t,s])=>{const d=el("div",ok?"":"off");d.textContent=t+" · "+s;bx.appendChild(d)});bd.appendChild(bx);b.appendChild(bd);
+ const top=TEAM.map(q=>({q,s:score(q.id,all)})).filter(z=>z.s>0).sort((a,b)=>b.s-a.s).slice(0,6);
+ const tb=el("div","card");tb.appendChild(el("b","","🌟 Komanda reytinqi"));if(!top.length)tb.appendChild(el("div","mut","İlk bildirişlə reytinqə girə bilərsən."));else{const t=el("table");top.forEach((z,i)=>{const r=el("tr");r.append(el("td","",(i+1)+". "+z.q.n),el("td","",z.s+" xal"));t.appendChild(r)});tb.appendChild(t)}b.appendChild(tb)}
+/* ---------- teacher ---------- */
+function exportText(onlyOpen){const L=list().filter(x=>!onlyOpen||(x.st||"new")==="new"||x.st==="doing").sort((a,b)=>(a.no||0)-(b.no||0));if(!L.length)return"Açıq bildiriş yoxdur.";return L.map(x=>{const a=byId[x.u];const kd=(KINDS.find(z=>z[0]===x.kd)||["",""])[1];const sv=(SEV.find(z=>z[0]===x.s)||["","?"])[1];return"#"+(x.no||"?")+" ["+kd+" · "+sv+" · "+(x.w||"")+" · "+(x.dv==="tel"?"telefon":"kompüter")+" · "+(STAT[x.st||"new"])+" · 👍"+(x.vt?Object.keys(x.vt).length:0)+"] "+x.t+"\n   "+(x.d||"").replace(/\n/g,"\n   ")+"\n   (tapdı: "+(a?a.n:"?")+")"}).join("\n\n")}
+$("cp").onclick=()=>{const t=exportText(true);$("cpOut").value=t;try{navigator.clipboard.writeText(t).then(()=>toast("Kopyalandı"),()=>{})}catch(e){}};
+$("cpAll").onclick=()=>{const t=exportText(false);$("cpOut").value=t;try{navigator.clipboard.writeText(t).then(()=>toast("Kopyalandı"),()=>{})}catch(e){}};
+/* ---------- render ---------- */
+function render(){if(SCREEN){drawScreen();return}drawTerm($("term"),4);if(TAB==="teach")drawLinks();if(!ME)return;["board","new","ver","mine","teach"].forEach(t=>$("t-"+t).classList.toggle("hide",t!==TAB));[...$("nav").children].forEach(b=>b.classList.toggle("on",b.dataset.t===TAB));
+ if(TAB==="board")drawBoard();else if(TAB==="ver")drawVer();else if(TAB==="mine")drawMine()}
+var __F={},__C={};function __r(n){n=n.replace('./','');if(n==='QRCode')n='index';if(!__C[n]){var m={exports:{}};__C[n]=m;__F[n](m,m.exports,__r)}return __C[n].exports}
+__F['QR8bitByte']=function(module,exports,require){var QRMode = require('./QRMode');
+
+function QR8bitByte(data) {
+	this.mode = QRMode.MODE_8BIT_BYTE;
+	this.data = data;
+}
+
+QR8bitByte.prototype = {
+
+	getLength : function() {
+		return this.data.length;
+	},
+	
+	write : function(buffer) {
+		for (var i = 0; i < this.data.length; i++) {
+			// not JIS ...
+			buffer.put(this.data.charCodeAt(i), 8);
+		}
+	}
+};
+
+module.exports = QR8bitByte;
+
+};
+__F['QRBitBuffer']=function(module,exports,require){function QRBitBuffer() {
+	this.buffer = [];
+	this.length = 0;
+}
+
+QRBitBuffer.prototype = {
+
+	get : function(index) {
+		var bufIndex = Math.floor(index / 8);
+		return ( (this.buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+	},
+	
+	put : function(num, length) {
+		for (var i = 0; i < length; i++) {
+			this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+		}
+	},
+	
+	getLengthInBits : function() {
+		return this.length;
+	},
+	
+	putBit : function(bit) {
+	
+		var bufIndex = Math.floor(this.length / 8);
+		if (this.buffer.length <= bufIndex) {
+			this.buffer.push(0);
+		}
+	
+		if (bit) {
+			this.buffer[bufIndex] |= (0x80 >>> (this.length % 8) );
+		}
+	
+		this.length++;
+	}
+};
+
+module.exports = QRBitBuffer;
+
+};
+__F['QRErrorCorrectLevel']=function(module,exports,require){module.exports = {
+	L : 1,
+	M : 0,
+	Q : 3,
+	H : 2
+};
+
+
+};
+__F['QRMaskPattern']=function(module,exports,require){module.exports = {
+	PATTERN000 : 0,
+	PATTERN001 : 1,
+	PATTERN010 : 2,
+	PATTERN011 : 3,
+	PATTERN100 : 4,
+	PATTERN101 : 5,
+	PATTERN110 : 6,
+	PATTERN111 : 7
+};
+
+};
+__F['QRMath']=function(module,exports,require){var QRMath = {
+
+	glog : function(n) {
+	
+		if (n < 1) {
+			throw new Error("glog(" + n + ")");
+		}
+		
+		return QRMath.LOG_TABLE[n];
+	},
+	
+	gexp : function(n) {
+	
+		while (n < 0) {
+			n += 255;
+		}
+	
+		while (n >= 256) {
+			n -= 255;
+		}
+	
+		return QRMath.EXP_TABLE[n];
+	},
+	
+	EXP_TABLE : new Array(256),
+	
+	LOG_TABLE : new Array(256)
+
+};
+	
+for (var i = 0; i < 8; i++) {
+	QRMath.EXP_TABLE[i] = 1 << i;
+}
+for (var i = 8; i < 256; i++) {
+	QRMath.EXP_TABLE[i] = QRMath.EXP_TABLE[i - 4]
+		^ QRMath.EXP_TABLE[i - 5]
+		^ QRMath.EXP_TABLE[i - 6]
+		^ QRMath.EXP_TABLE[i - 8];
+}
+for (var i = 0; i < 255; i++) {
+	QRMath.LOG_TABLE[QRMath.EXP_TABLE[i] ] = i;
+}
+
+module.exports = QRMath;
+
+};
+__F['QRMode']=function(module,exports,require){module.exports = {
+    MODE_NUMBER :       1 << 0,
+    MODE_ALPHA_NUM :    1 << 1,
+    MODE_8BIT_BYTE :    1 << 2,
+    MODE_KANJI :        1 << 3
+};
+
+};
+__F['QRPolynomial']=function(module,exports,require){var QRMath = require('./QRMath');
+
+function QRPolynomial(num, shift) {
+	if (num.length === undefined) {
+		throw new Error(num.length + "/" + shift);
+	}
+
+	var offset = 0;
+
+	while (offset < num.length && num[offset] === 0) {
+		offset++;
+	}
+
+	this.num = new Array(num.length - offset + shift);
+	for (var i = 0; i < num.length - offset; i++) {
+		this.num[i] = num[i + offset];
+	}
+}
+
+QRPolynomial.prototype = {
+
+	get : function(index) {
+		return this.num[index];
+	},
+	
+	getLength : function() {
+		return this.num.length;
+	},
+	
+	multiply : function(e) {
+	
+		var num = new Array(this.getLength() + e.getLength() - 1);
+	
+		for (var i = 0; i < this.getLength(); i++) {
+			for (var j = 0; j < e.getLength(); j++) {
+				num[i + j] ^= QRMath.gexp(QRMath.glog(this.get(i) ) + QRMath.glog(e.get(j) ) );
+			}
+		}
+	
+		return new QRPolynomial(num, 0);
+	},
+	
+	mod : function(e) {
+	
+		if (this.getLength() - e.getLength() < 0) {
+			return this;
+		}
+	
+		var ratio = QRMath.glog(this.get(0) ) - QRMath.glog(e.get(0) );
+	
+		var num = new Array(this.getLength() );
+		
+		for (var i = 0; i < this.getLength(); i++) {
+			num[i] = this.get(i);
+		}
+		
+		for (var x = 0; x < e.getLength(); x++) {
+			num[x] ^= QRMath.gexp(QRMath.glog(e.get(x) ) + ratio);
+		}
+	
+		// recursive call
+		return new QRPolynomial(num, 0).mod(e);
+	}
+};
+
+module.exports = QRPolynomial;
+
+};
+__F['QRRSBlock']=function(module,exports,require){var QRErrorCorrectLevel = require('./QRErrorCorrectLevel');
+
+function QRRSBlock(totalCount, dataCount) {
+	this.totalCount = totalCount;
+	this.dataCount  = dataCount;
+}
+
+QRRSBlock.RS_BLOCK_TABLE = [
+
+	// L
+	// M
+	// Q
+	// H
+
+	// 1
+	[1, 26, 19],
+	[1, 26, 16],
+	[1, 26, 13],
+	[1, 26, 9],
+	
+	// 2
+	[1, 44, 34],
+	[1, 44, 28],
+	[1, 44, 22],
+	[1, 44, 16],
+
+	// 3
+	[1, 70, 55],
+	[1, 70, 44],
+	[2, 35, 17],
+	[2, 35, 13],
+
+	// 4		
+	[1, 100, 80],
+	[2, 50, 32],
+	[2, 50, 24],
+	[4, 25, 9],
+	
+	// 5
+	[1, 134, 108],
+	[2, 67, 43],
+	[2, 33, 15, 2, 34, 16],
+	[2, 33, 11, 2, 34, 12],
+	
+	// 6
+	[2, 86, 68],
+	[4, 43, 27],
+	[4, 43, 19],
+	[4, 43, 15],
+	
+	// 7		
+	[2, 98, 78],
+	[4, 49, 31],
+	[2, 32, 14, 4, 33, 15],
+	[4, 39, 13, 1, 40, 14],
+	
+	// 8
+	[2, 121, 97],
+	[2, 60, 38, 2, 61, 39],
+	[4, 40, 18, 2, 41, 19],
+	[4, 40, 14, 2, 41, 15],
+	
+	// 9
+	[2, 146, 116],
+	[3, 58, 36, 2, 59, 37],
+	[4, 36, 16, 4, 37, 17],
+	[4, 36, 12, 4, 37, 13],
+	
+	// 10		
+	[2, 86, 68, 2, 87, 69],
+	[4, 69, 43, 1, 70, 44],
+	[6, 43, 19, 2, 44, 20],
+	[6, 43, 15, 2, 44, 16],
+
+	// 11
+	[4, 101, 81],
+	[1, 80, 50, 4, 81, 51],
+	[4, 50, 22, 4, 51, 23],
+	[3, 36, 12, 8, 37, 13],
+
+	// 12
+	[2, 116, 92, 2, 117, 93],
+	[6, 58, 36, 2, 59, 37],
+	[4, 46, 20, 6, 47, 21],
+	[7, 42, 14, 4, 43, 15],
+
+	// 13
+	[4, 133, 107],
+	[8, 59, 37, 1, 60, 38],
+	[8, 44, 20, 4, 45, 21],
+	[12, 33, 11, 4, 34, 12],
+
+	// 14
+	[3, 145, 115, 1, 146, 116],
+	[4, 64, 40, 5, 65, 41],
+	[11, 36, 16, 5, 37, 17],
+	[11, 36, 12, 5, 37, 13],
+
+	// 15
+	[5, 109, 87, 1, 110, 88],
+	[5, 65, 41, 5, 66, 42],
+	[5, 54, 24, 7, 55, 25],
+	[11, 36, 12],
+
+	// 16
+	[5, 122, 98, 1, 123, 99],
+	[7, 73, 45, 3, 74, 46],
+	[15, 43, 19, 2, 44, 20],
+	[3, 45, 15, 13, 46, 16],
+
+	// 17
+	[1, 135, 107, 5, 136, 108],
+	[10, 74, 46, 1, 75, 47],
+	[1, 50, 22, 15, 51, 23],
+	[2, 42, 14, 17, 43, 15],
+
+	// 18
+	[5, 150, 120, 1, 151, 121],
+	[9, 69, 43, 4, 70, 44],
+	[17, 50, 22, 1, 51, 23],
+	[2, 42, 14, 19, 43, 15],
+
+	// 19
+	[3, 141, 113, 4, 142, 114],
+	[3, 70, 44, 11, 71, 45],
+	[17, 47, 21, 4, 48, 22],
+	[9, 39, 13, 16, 40, 14],
+
+	// 20
+	[3, 135, 107, 5, 136, 108],
+	[3, 67, 41, 13, 68, 42],
+	[15, 54, 24, 5, 55, 25],
+	[15, 43, 15, 10, 44, 16],
+
+	// 21
+	[4, 144, 116, 4, 145, 117],
+	[17, 68, 42],
+	[17, 50, 22, 6, 51, 23],
+	[19, 46, 16, 6, 47, 17],
+
+	// 22
+	[2, 139, 111, 7, 140, 112],
+	[17, 74, 46],
+	[7, 54, 24, 16, 55, 25],
+	[34, 37, 13],
+
+	// 23
+	[4, 151, 121, 5, 152, 122],
+	[4, 75, 47, 14, 76, 48],
+	[11, 54, 24, 14, 55, 25],
+	[16, 45, 15, 14, 46, 16],
+
+	// 24
+	[6, 147, 117, 4, 148, 118],
+	[6, 73, 45, 14, 74, 46],
+	[11, 54, 24, 16, 55, 25],
+	[30, 46, 16, 2, 47, 17],
+
+	// 25
+	[8, 132, 106, 4, 133, 107],
+	[8, 75, 47, 13, 76, 48],
+	[7, 54, 24, 22, 55, 25],
+	[22, 45, 15, 13, 46, 16],
+
+	// 26
+	[10, 142, 114, 2, 143, 115],
+	[19, 74, 46, 4, 75, 47],
+	[28, 50, 22, 6, 51, 23],
+	[33, 46, 16, 4, 47, 17],
+
+	// 27
+	[8, 152, 122, 4, 153, 123],
+	[22, 73, 45, 3, 74, 46],
+	[8, 53, 23, 26, 54, 24],
+	[12, 45, 15, 28, 46, 16],
+
+	// 28
+	[3, 147, 117, 10, 148, 118],
+	[3, 73, 45, 23, 74, 46],
+	[4, 54, 24, 31, 55, 25],
+	[11, 45, 15, 31, 46, 16],
+
+	// 29
+	[7, 146, 116, 7, 147, 117],
+	[21, 73, 45, 7, 74, 46],
+	[1, 53, 23, 37, 54, 24],
+	[19, 45, 15, 26, 46, 16],
+
+	// 30
+	[5, 145, 115, 10, 146, 116],
+	[19, 75, 47, 10, 76, 48],
+	[15, 54, 24, 25, 55, 25],
+	[23, 45, 15, 25, 46, 16],
+
+	// 31
+	[13, 145, 115, 3, 146, 116],
+	[2, 74, 46, 29, 75, 47],
+	[42, 54, 24, 1, 55, 25],
+	[23, 45, 15, 28, 46, 16],
+
+	// 32
+	[17, 145, 115],
+	[10, 74, 46, 23, 75, 47],
+	[10, 54, 24, 35, 55, 25],
+	[19, 45, 15, 35, 46, 16],
+
+	// 33
+	[17, 145, 115, 1, 146, 116],
+	[14, 74, 46, 21, 75, 47],
+	[29, 54, 24, 19, 55, 25],
+	[11, 45, 15, 46, 46, 16],
+
+	// 34
+	[13, 145, 115, 6, 146, 116],
+	[14, 74, 46, 23, 75, 47],
+	[44, 54, 24, 7, 55, 25],
+	[59, 46, 16, 1, 47, 17],
+
+	// 35
+	[12, 151, 121, 7, 152, 122],
+	[12, 75, 47, 26, 76, 48],
+	[39, 54, 24, 14, 55, 25],
+	[22, 45, 15, 41, 46, 16],
+
+	// 36
+	[6, 151, 121, 14, 152, 122],
+	[6, 75, 47, 34, 76, 48],
+	[46, 54, 24, 10, 55, 25],
+	[2, 45, 15, 64, 46, 16],
+
+	// 37
+	[17, 152, 122, 4, 153, 123],
+	[29, 74, 46, 14, 75, 47],
+	[49, 54, 24, 10, 55, 25],
+	[24, 45, 15, 46, 46, 16],
+
+	// 38
+	[4, 152, 122, 18, 153, 123],
+	[13, 74, 46, 32, 75, 47],
+	[48, 54, 24, 14, 55, 25],
+	[42, 45, 15, 32, 46, 16],
+
+	// 39
+	[20, 147, 117, 4, 148, 118],
+	[40, 75, 47, 7, 76, 48],
+	[43, 54, 24, 22, 55, 25],
+	[10, 45, 15, 67, 46, 16],
+
+	// 40
+	[19, 148, 118, 6, 149, 119],
+	[18, 75, 47, 31, 76, 48],
+	[34, 54, 24, 34, 55, 25],
+	[20, 45, 15, 61, 46, 16]
+];
+
+QRRSBlock.getRSBlocks = function(typeNumber, errorCorrectLevel) {
+	
+	var rsBlock = QRRSBlock.getRsBlockTable(typeNumber, errorCorrectLevel);
+	
+	if (rsBlock === undefined) {
+		throw new Error("bad rs block @ typeNumber:" + typeNumber + "/errorCorrectLevel:" + errorCorrectLevel);
+	}
+
+	var length = rsBlock.length / 3;
+	
+	var list = [];
+	
+	for (var i = 0; i < length; i++) {
+
+		var count = rsBlock[i * 3 + 0];
+		var totalCount = rsBlock[i * 3 + 1];
+		var dataCount  = rsBlock[i * 3 + 2];
+
+		for (var j = 0; j < count; j++) {
+			list.push(new QRRSBlock(totalCount, dataCount) );	
+		}
+	}
+	
+	return list;
+};
+
+QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+
+	switch(errorCorrectLevel) {
+	case QRErrorCorrectLevel.L :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+	case QRErrorCorrectLevel.M :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+	case QRErrorCorrectLevel.Q :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+	case QRErrorCorrectLevel.H :
+		return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+	default :
+		return undefined;
+	}
+};
+
+module.exports = QRRSBlock;
+
+};
+__F['QRUtil']=function(module,exports,require){var QRMode = require('./QRMode');
+var QRPolynomial = require('./QRPolynomial');
+var QRMath = require('./QRMath');
+var QRMaskPattern = require('./QRMaskPattern');
+
+var QRUtil = {
+
+    PATTERN_POSITION_TABLE : [
+        [],
+        [6, 18],
+        [6, 22],
+        [6, 26],
+        [6, 30],
+        [6, 34],
+        [6, 22, 38],
+        [6, 24, 42],
+        [6, 26, 46],
+        [6, 28, 50],
+        [6, 30, 54],        
+        [6, 32, 58],
+        [6, 34, 62],
+        [6, 26, 46, 66],
+        [6, 26, 48, 70],
+        [6, 26, 50, 74],
+        [6, 30, 54, 78],
+        [6, 30, 56, 82],
+        [6, 30, 58, 86],
+        [6, 34, 62, 90],
+        [6, 28, 50, 72, 94],
+        [6, 26, 50, 74, 98],
+        [6, 30, 54, 78, 102],
+        [6, 28, 54, 80, 106],
+        [6, 32, 58, 84, 110],
+        [6, 30, 58, 86, 114],
+        [6, 34, 62, 90, 118],
+        [6, 26, 50, 74, 98, 122],
+        [6, 30, 54, 78, 102, 126],
+        [6, 26, 52, 78, 104, 130],
+        [6, 30, 56, 82, 108, 134],
+        [6, 34, 60, 86, 112, 138],
+        [6, 30, 58, 86, 114, 142],
+        [6, 34, 62, 90, 118, 146],
+        [6, 30, 54, 78, 102, 126, 150],
+        [6, 24, 50, 76, 102, 128, 154],
+        [6, 28, 54, 80, 106, 132, 158],
+        [6, 32, 58, 84, 110, 136, 162],
+        [6, 26, 54, 82, 110, 138, 166],
+        [6, 30, 58, 86, 114, 142, 170]
+    ],
+
+    G15 : (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0),
+    G18 : (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0),
+    G15_MASK : (1 << 14) | (1 << 12) | (1 << 10)    | (1 << 4) | (1 << 1),
+
+    getBCHTypeInfo : function(data) {
+        var d = data << 10;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) >= 0) {
+            d ^= (QRUtil.G15 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G15) ) );    
+        }
+        return ( (data << 10) | d) ^ QRUtil.G15_MASK;
+    },
+
+    getBCHTypeNumber : function(data) {
+        var d = data << 12;
+        while (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) >= 0) {
+            d ^= (QRUtil.G18 << (QRUtil.getBCHDigit(d) - QRUtil.getBCHDigit(QRUtil.G18) ) );    
+        }
+        return (data << 12) | d;
+    },
+
+    getBCHDigit : function(data) {
+
+        var digit = 0;
+
+        while (data !== 0) {
+            digit++;
+            data >>>= 1;
+        }
+
+        return digit;
+    },
+
+    getPatternPosition : function(typeNumber) {
+        return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1];
+    },
+
+    getMask : function(maskPattern, i, j) {
+        
+        switch (maskPattern) {
+            
+        case QRMaskPattern.PATTERN000 : return (i + j) % 2 === 0;
+        case QRMaskPattern.PATTERN001 : return i % 2 === 0;
+        case QRMaskPattern.PATTERN010 : return j % 3 === 0;
+        case QRMaskPattern.PATTERN011 : return (i + j) % 3 === 0;
+        case QRMaskPattern.PATTERN100 : return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 === 0;
+        case QRMaskPattern.PATTERN101 : return (i * j) % 2 + (i * j) % 3 === 0;
+        case QRMaskPattern.PATTERN110 : return ( (i * j) % 2 + (i * j) % 3) % 2 === 0;
+        case QRMaskPattern.PATTERN111 : return ( (i * j) % 3 + (i + j) % 2) % 2 === 0;
+
+        default :
+            throw new Error("bad maskPattern:" + maskPattern);
+        }
+    },
+
+    getErrorCorrectPolynomial : function(errorCorrectLength) {
+
+        var a = new QRPolynomial([1], 0);
+
+        for (var i = 0; i < errorCorrectLength; i++) {
+            a = a.multiply(new QRPolynomial([1, QRMath.gexp(i)], 0) );
+        }
+
+        return a;
+    },
+
+    getLengthInBits : function(mode, type) {
+
+        if (1 <= type && type < 10) {
+
+            // 1 - 9
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 10;
+            case QRMode.MODE_ALPHA_NUM  : return 9;
+            case QRMode.MODE_8BIT_BYTE  : return 8;
+            case QRMode.MODE_KANJI      : return 8;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 27) {
+
+            // 10 - 26
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 12;
+            case QRMode.MODE_ALPHA_NUM  : return 11;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 10;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else if (type < 41) {
+
+            // 27 - 40
+
+            switch(mode) {
+            case QRMode.MODE_NUMBER     : return 14;
+            case QRMode.MODE_ALPHA_NUM  : return 13;
+            case QRMode.MODE_8BIT_BYTE  : return 16;
+            case QRMode.MODE_KANJI      : return 12;
+            default :
+                throw new Error("mode:" + mode);
+            }
+
+        } else {
+            throw new Error("type:" + type);
+        }
+    },
+
+    getLostPoint : function(qrCode) {
+        
+        var moduleCount = qrCode.getModuleCount();
+        var lostPoint = 0;
+        var row = 0; 
+        var col = 0;
+
+        
+        // LEVEL1
+        
+        for (row = 0; row < moduleCount; row++) {
+
+            for (col = 0; col < moduleCount; col++) {
+
+                var sameCount = 0;
+                var dark = qrCode.isDark(row, col);
+
+                for (var r = -1; r <= 1; r++) {
+
+                    if (row + r < 0 || moduleCount <= row + r) {
+                        continue;
+                    }
+
+                    for (var c = -1; c <= 1; c++) {
+
+                        if (col + c < 0 || moduleCount <= col + c) {
+                            continue;
+                        }
+
+                        if (r === 0 && c === 0) {
+                            continue;
+                        }
+
+                        if (dark === qrCode.isDark(row + r, col + c) ) {
+                            sameCount++;
+                        }
+                    }
+                }
+
+                if (sameCount > 5) {
+                    lostPoint += (3 + sameCount - 5);
+                }
+            }
+        }
+
+        // LEVEL2
+
+        for (row = 0; row < moduleCount - 1; row++) {
+            for (col = 0; col < moduleCount - 1; col++) {
+                var count = 0;
+                if (qrCode.isDark(row,     col    ) ) count++;
+                if (qrCode.isDark(row + 1, col    ) ) count++;
+                if (qrCode.isDark(row,     col + 1) ) count++;
+                if (qrCode.isDark(row + 1, col + 1) ) count++;
+                if (count === 0 || count === 4) {
+                    lostPoint += 3;
+                }
+            }
+        }
+
+        // LEVEL3
+
+        for (row = 0; row < moduleCount; row++) {
+            for (col = 0; col < moduleCount - 6; col++) {
+                if (qrCode.isDark(row, col) && 
+                        !qrCode.isDark(row, col + 1) && 
+                         qrCode.isDark(row, col + 2) && 
+                         qrCode.isDark(row, col + 3) && 
+                         qrCode.isDark(row, col + 4) && 
+                        !qrCode.isDark(row, col + 5) && 
+                         qrCode.isDark(row, col + 6) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount - 6; row++) {
+                if (qrCode.isDark(row, col) &&
+                        !qrCode.isDark(row + 1, col) &&
+                         qrCode.isDark(row + 2, col) &&
+                         qrCode.isDark(row + 3, col) &&
+                         qrCode.isDark(row + 4, col) &&
+                        !qrCode.isDark(row + 5, col) &&
+                         qrCode.isDark(row + 6, col) ) {
+                    lostPoint += 40;
+                }
+            }
+        }
+
+        // LEVEL4
+        
+        var darkCount = 0;
+
+        for (col = 0; col < moduleCount; col++) {
+            for (row = 0; row < moduleCount; row++) {
+                if (qrCode.isDark(row, col) ) {
+                    darkCount++;
+                }
+            }
+        }
+        
+        var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+        lostPoint += ratio * 10;
+
+        return lostPoint;       
+    }
+
+};
+
+module.exports = QRUtil;
+
+};
+__F['index']=function(module,exports,require){//---------------------------------------------------------------------
+// QRCode for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//   http://www.opensource.org/licenses/mit-license.php
+//
+// The word "QR Code" is registered trademark of 
+// DENSO WAVE INCORPORATED
+//   http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+// Modified to work in node for this project (and some refactoring)
+//---------------------------------------------------------------------
+
+var QR8bitByte = require('./QR8bitByte');
+var QRUtil = require('./QRUtil');
+var QRPolynomial = require('./QRPolynomial');
+var QRRSBlock = require('./QRRSBlock');
+var QRBitBuffer = require('./QRBitBuffer');
+
+function QRCode(typeNumber, errorCorrectLevel) {
+	this.typeNumber = typeNumber;
+	this.errorCorrectLevel = errorCorrectLevel;
+	this.modules = null;
+	this.moduleCount = 0;
+	this.dataCache = null;
+	this.dataList = [];
+}
+
+QRCode.prototype = {
+	
+	addData : function(data) {
+		var newData = new QR8bitByte(data);
+		this.dataList.push(newData);
+		this.dataCache = null;
+	},
+	
+	isDark : function(row, col) {
+		if (row < 0 || this.moduleCount <= row || col < 0 || this.moduleCount <= col) {
+			throw new Error(row + "," + col);
+		}
+		return this.modules[row][col];
+	},
+
+	getModuleCount : function() {
+		return this.moduleCount;
+	},
+	
+	make : function() {
+		// Calculate automatically typeNumber if provided is < 1
+		if (this.typeNumber < 1 ){
+			var typeNumber = 1;
+			for (typeNumber = 1; typeNumber < 40; typeNumber++) {
+				var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, this.errorCorrectLevel);
+
+				var buffer = new QRBitBuffer();
+				var totalDataCount = 0;
+				for (var i = 0; i < rsBlocks.length; i++) {
+					totalDataCount += rsBlocks[i].dataCount;
+				}
+
+				for (var x = 0; x < this.dataList.length; x++) {
+					var data = this.dataList[x];
+					buffer.put(data.mode, 4);
+					buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+					data.write(buffer);
+				}
+				if (buffer.getLengthInBits() <= totalDataCount * 8)
+					break;
+			}
+			this.typeNumber = typeNumber;
+		}
+		this.makeImpl(false, this.getBestMaskPattern() );
+	},
+	
+	makeImpl : function(test, maskPattern) {
+		
+		this.moduleCount = this.typeNumber * 4 + 17;
+		this.modules = new Array(this.moduleCount);
+		
+		for (var row = 0; row < this.moduleCount; row++) {
+			
+			this.modules[row] = new Array(this.moduleCount);
+			
+			for (var col = 0; col < this.moduleCount; col++) {
+				this.modules[row][col] = null;//(col + row) % 3;
+			}
+		}
+	
+		this.setupPositionProbePattern(0, 0);
+		this.setupPositionProbePattern(this.moduleCount - 7, 0);
+		this.setupPositionProbePattern(0, this.moduleCount - 7);
+		this.setupPositionAdjustPattern();
+		this.setupTimingPattern();
+		this.setupTypeInfo(test, maskPattern);
+		
+		if (this.typeNumber >= 7) {
+			this.setupTypeNumber(test);
+		}
+	
+		if (this.dataCache === null) {
+			this.dataCache = QRCode.createData(this.typeNumber, this.errorCorrectLevel, this.dataList);
+		}
+	
+		this.mapData(this.dataCache, maskPattern);
+	},
+
+	setupPositionProbePattern : function(row, col)  {
+		
+		for (var r = -1; r <= 7; r++) {
+			
+			if (row + r <= -1 || this.moduleCount <= row + r) continue;
+			
+			for (var c = -1; c <= 7; c++) {
+				
+				if (col + c <= -1 || this.moduleCount <= col + c) continue;
+				
+				if ( (0 <= r && r <= 6 && (c === 0 || c === 6) ) || 
+                     (0 <= c && c <= 6 && (r === 0 || r === 6) ) || 
+                     (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+					this.modules[row + r][col + c] = true;
+				} else {
+					this.modules[row + r][col + c] = false;
+				}
+			}		
+		}		
+	},
+	
+	getBestMaskPattern : function() {
+	
+		var minLostPoint = 0;
+		var pattern = 0;
+	
+		for (var i = 0; i < 8; i++) {
+			
+			this.makeImpl(true, i);
+	
+			var lostPoint = QRUtil.getLostPoint(this);
+	
+			if (i === 0 || minLostPoint >  lostPoint) {
+				minLostPoint = lostPoint;
+				pattern = i;
+			}
+		}
+	
+		return pattern;
+	},
+	
+	createMovieClip : function(target_mc, instance_name, depth) {
+	
+		var qr_mc = target_mc.createEmptyMovieClip(instance_name, depth);
+		var cs = 1;
+	
+		this.make();
+
+		for (var row = 0; row < this.modules.length; row++) {
+			
+			var y = row * cs;
+			
+			for (var col = 0; col < this.modules[row].length; col++) {
+	
+				var x = col * cs;
+				var dark = this.modules[row][col];
+			
+				if (dark) {
+					qr_mc.beginFill(0, 100);
+					qr_mc.moveTo(x, y);
+					qr_mc.lineTo(x + cs, y);
+					qr_mc.lineTo(x + cs, y + cs);
+					qr_mc.lineTo(x, y + cs);
+					qr_mc.endFill();
+				}
+			}
+		}
+		
+		return qr_mc;
+	},
+
+	setupTimingPattern : function() {
+		
+		for (var r = 8; r < this.moduleCount - 8; r++) {
+			if (this.modules[r][6] !== null) {
+				continue;
+			}
+			this.modules[r][6] = (r % 2 === 0);
+		}
+	
+		for (var c = 8; c < this.moduleCount - 8; c++) {
+			if (this.modules[6][c] !== null) {
+				continue;
+			}
+			this.modules[6][c] = (c % 2 === 0);
+		}
+	},
+	
+	setupPositionAdjustPattern : function() {
+	
+		var pos = QRUtil.getPatternPosition(this.typeNumber);
+		
+		for (var i = 0; i < pos.length; i++) {
+		
+			for (var j = 0; j < pos.length; j++) {
+			
+				var row = pos[i];
+				var col = pos[j];
+				
+				if (this.modules[row][col] !== null) {
+					continue;
+				}
+				
+				for (var r = -2; r <= 2; r++) {
+				
+					for (var c = -2; c <= 2; c++) {
+					
+						if (Math.abs(r) === 2 || 
+                            Math.abs(c) === 2 ||
+                            (r === 0 && c === 0) ) {
+							this.modules[row + r][col + c] = true;
+						} else {
+							this.modules[row + r][col + c] = false;
+						}
+					}
+				}
+			}
+		}
+	},
+	
+	setupTypeNumber : function(test) {
+	
+		var bits = QRUtil.getBCHTypeNumber(this.typeNumber);
+        var mod;
+	
+		for (var i = 0; i < 18; i++) {
+			mod = (!test && ( (bits >> i) & 1) === 1);
+			this.modules[Math.floor(i / 3)][i % 3 + this.moduleCount - 8 - 3] = mod;
+		}
+	
+		for (var x = 0; x < 18; x++) {
+			mod = (!test && ( (bits >> x) & 1) === 1);
+			this.modules[x % 3 + this.moduleCount - 8 - 3][Math.floor(x / 3)] = mod;
+		}
+	},
+	
+	setupTypeInfo : function(test, maskPattern) {
+	
+		var data = (this.errorCorrectLevel << 3) | maskPattern;
+		var bits = QRUtil.getBCHTypeInfo(data);
+        var mod;
+	
+		// vertical		
+		for (var v = 0; v < 15; v++) {
+	
+			mod = (!test && ( (bits >> v) & 1) === 1);
+	
+			if (v < 6) {
+				this.modules[v][8] = mod;
+			} else if (v < 8) {
+				this.modules[v + 1][8] = mod;
+			} else {
+				this.modules[this.moduleCount - 15 + v][8] = mod;
+			}
+		}
+	
+		// horizontal
+		for (var h = 0; h < 15; h++) {
+	
+			mod = (!test && ( (bits >> h) & 1) === 1);
+			
+			if (h < 8) {
+				this.modules[8][this.moduleCount - h - 1] = mod;
+			} else if (h < 9) {
+				this.modules[8][15 - h - 1 + 1] = mod;
+			} else {
+				this.modules[8][15 - h - 1] = mod;
+			}
+		}
+	
+		// fixed module
+		this.modules[this.moduleCount - 8][8] = (!test);
+	
+	},
+	
+	mapData : function(data, maskPattern) {
+		
+		var inc = -1;
+		var row = this.moduleCount - 1;
+		var bitIndex = 7;
+		var byteIndex = 0;
+		
+		for (var col = this.moduleCount - 1; col > 0; col -= 2) {
+	
+			if (col === 6) col--;
+	
+			while (true) {
+	
+				for (var c = 0; c < 2; c++) {
+					
+					if (this.modules[row][col - c] === null) {
+						
+						var dark = false;
+	
+						if (byteIndex < data.length) {
+							dark = ( ( (data[byteIndex] >>> bitIndex) & 1) === 1);
+						}
+	
+						var mask = QRUtil.getMask(maskPattern, row, col - c);
+	
+						if (mask) {
+							dark = !dark;
+						}
+						
+						this.modules[row][col - c] = dark;
+						bitIndex--;
+	
+						if (bitIndex === -1) {
+							byteIndex++;
+							bitIndex = 7;
+						}
+					}
+				}
+								
+				row += inc;
+	
+				if (row < 0 || this.moduleCount <= row) {
+					row -= inc;
+					inc = -inc;
+					break;
+				}
+			}
+		}
+		
+	}
+
+};
+
+QRCode.PAD0 = 0xEC;
+QRCode.PAD1 = 0x11;
+
+QRCode.createData = function(typeNumber, errorCorrectLevel, dataList) {
+	
+	var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel);
+	
+	var buffer = new QRBitBuffer();
+	
+	for (var i = 0; i < dataList.length; i++) {
+		var data = dataList[i];
+		buffer.put(data.mode, 4);
+		buffer.put(data.getLength(), QRUtil.getLengthInBits(data.mode, typeNumber) );
+		data.write(buffer);
+	}
+
+	// calc num max data.
+	var totalDataCount = 0;
+	for (var x = 0; x < rsBlocks.length; x++) {
+		totalDataCount += rsBlocks[x].dataCount;
+	}
+
+	if (buffer.getLengthInBits() > totalDataCount * 8) {
+		throw new Error("code length overflow. (" + 
+            buffer.getLengthInBits() + 
+            ">" +  
+            totalDataCount * 8 + 
+            ")");
+	}
+
+	// end code
+	if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+		buffer.put(0, 4);
+	}
+
+	// padding
+	while (buffer.getLengthInBits() % 8 !== 0) {
+		buffer.putBit(false);
+	}
+
+	// padding
+	while (true) {
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD0, 8);
+		
+		if (buffer.getLengthInBits() >= totalDataCount * 8) {
+			break;
+		}
+		buffer.put(QRCode.PAD1, 8);
+	}
+
+	return QRCode.createBytes(buffer, rsBlocks);
+};
+
+QRCode.createBytes = function(buffer, rsBlocks) {
+
+	var offset = 0;
+	
+	var maxDcCount = 0;
+	var maxEcCount = 0;
+	
+	var dcdata = new Array(rsBlocks.length);
+	var ecdata = new Array(rsBlocks.length);
+	
+	for (var r = 0; r < rsBlocks.length; r++) {
+
+		var dcCount = rsBlocks[r].dataCount;
+		var ecCount = rsBlocks[r].totalCount - dcCount;
+
+		maxDcCount = Math.max(maxDcCount, dcCount);
+		maxEcCount = Math.max(maxEcCount, ecCount);
+		
+		dcdata[r] = new Array(dcCount);
+		
+		for (var i = 0; i < dcdata[r].length; i++) {
+			dcdata[r][i] = 0xff & buffer.buffer[i + offset];
+		}
+		offset += dcCount;
+		
+		var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+		var rawPoly = new QRPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+		var modPoly = rawPoly.mod(rsPoly);
+		ecdata[r] = new Array(rsPoly.getLength() - 1);
+		for (var x = 0; x < ecdata[r].length; x++) {
+            var modIndex = x + modPoly.getLength() - ecdata[r].length;
+			ecdata[r][x] = (modIndex >= 0)? modPoly.get(modIndex) : 0;
+		}
+
+	}
+	
+	var totalCodeCount = 0;
+	for (var y = 0; y < rsBlocks.length; y++) {
+		totalCodeCount += rsBlocks[y].totalCount;
+	}
+
+	var data = new Array(totalCodeCount);
+	var index = 0;
+
+	for (var z = 0; z < maxDcCount; z++) {
+		for (var s = 0; s < rsBlocks.length; s++) {
+			if (z < dcdata[s].length) {
+				data[index++] = dcdata[s][z];
+			}
+		}
+	}
+
+	for (var xx = 0; xx < maxEcCount; xx++) {
+		for (var t = 0; t < rsBlocks.length; t++) {
+			if (xx < ecdata[t].length) {
+				data[index++] = ecdata[t][xx];
+			}
+		}
+	}
+
+	return data;
+
+};
+
+module.exports = QRCode;
+
+};
+window.__QR={QRCode:__r('index'),L:__r('QRErrorCorrectLevel')};
+/* ---------- QR ---------- */
+function qrSvg(text){const Q=window.__QR;const q=new Q.QRCode(-1,Q.L.M);q.addData(text);q.make();const n=q.getModuleCount();let d="";for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.modules[r][c])d+="M"+c+","+r+"h1v1h-1z";return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 '+(n+4)+" "+(n+4)+'" shape-rendering="crispEdges"><rect x="-2" y="-2" width="'+(n+4)+'" height="'+(n+4)+'" fill="#fff"/><path d="'+d+'" fill="#000"/></svg>'}
+const BASE=location.href.split("#")[0],SCREEN=(location.hash||"").indexOf("screen")>=0;
+/* ---------- git log stili ---------- */
+function hsh(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(16).padStart(8,"0").slice(0,7)}
+function events(){const ev=[];list().forEach(x=>{const a=byId[x.u];ev.push({ts:x.c||0,k:x.k+"o",t:"nw",tag:"issue ",x,a});if(x.st==="done")ev.push({ts:x.fx||x.c||0,k:x.k+"f",t:"ok",tag:"fixed ",x,a})});return ev.sort((a,b)=>b.ts-a.ts)}
+function drawTerm(box,n){box.textContent="";const p=el("div");p.append(el("span","p","$ "),el("span","tt","git log --oneline --issues"));box.appendChild(p);const ev=events().slice(0,n);if(!ev.length){const d=el("div");d.textContent="(hələ commit yoxdur: ilk bildirişi sən yaz)";box.appendChild(d)}
+ ev.forEach(e=>{const d=el("div");const sh=el("span","h",hsh(e.k));const tg=el("span",e.t,e.tag+"#"+(e.x.no||"?"));d.append(sh,document.createTextNode(" "),tg,document.createTextNode(" "+e.x.t.slice(0,70)+" ("+(e.a?e.a.a:(e.x.n||"?"))+")"));box.appendChild(d)})}
+/* ---------- linklər ---------- */
+function drawLinks(){$("lS").value=BASE;$("lT").value=BASE.replace(/bugs\.html.*$/,"")+"#muellim";$("lE").value=BASE+"#screen";try{$("qrb").innerHTML=qrSvg(BASE);$("qrb").firstChild.style.width="190px";$("qrb").firstChild.style.height="190px"}catch(e){}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cp]");if(!b)return;const i=$(b.dataset.cp);i.select();try{navigator.clipboard.writeText(i.value).then(()=>toast("Kopyalandı"),()=>{})}catch(x){}});
+/* ---------- nümunələr ---------- */
+const DEMO=[["bug","3","Qüllə / final","Final sualında cavab düyməsi basılmır","Telefonda 4-cü sualda “Yoxla” düyməsinə basıram, heç nə olmur.","tel","new",3],["q","2","Körpü","Körpü sualında cavab yazılışı birmənalı deyil","Cavab 36 yazılıb, amma 36,0 yazanda səhv sayır.","komp","doing",9],["bug","2","Kristal bağı","Həll olunmuş sual yenidən açılır və xal verir","Sualı həll edib geri qayıdanda yenə açılır. (Bu xəta v10-da düzəldildi.)","tel","done",35],["look","1","Plaza (mərkəz)","Telefonda yazılar kiçik görünür","Plazada nişan yazısını oxumaq çətindir.","tel","new",18],["idea","1","Meşə","Meşədə cığır istiqaməti oxları olsun","Gecə meşədə azırıq, işıqlı ox köməyə gələrdi.","komp","new",24],["perf","2","Meşə","Köhnə telefonda meşə yavaşladır","Telefon 3 saniyə donur, sonra davam edir.","tel","doing",12]];
+async function seed(){const no0=list().reduce((m,x)=>Math.max(m,x.no||0),0);const now=Date.now();$("seed").disabled=true;try{for(let i=0;i<DEMO.length;i++){const [kd,sv,w,t,d,dv,st,min]=DEMO[i];const o={t,d,kd,s:sv,dv,w,u:"demo",n:"Nümunə",c:now-min*60000,st,no:no0+i+1,demo:1};if(st==="done")o.fx=now-4*60000;const r=await api("POST","/issues",o);ISS[r.name]=o}toast("Nümunələr əlavə olundu");render()}catch(e){showErr(e)}$("seed").disabled=false}
+async function unseed(){if(!confirm("Bütün nümunə bildirişlər silinsin?"))return;try{for(const x of list().filter(z=>z.demo)){await api("DELETE","/issues/"+x.k);delete ISS[x.k]}toast("Nümunələr silindi");render()}catch(e){showErr(e)}}
+$("seed").onclick=seed;$("unseed").onclick=unseed;
+/* ---------- ekran rejimi ---------- */
+let seen=null,AC=null;
+function beep(){try{if(!AC)return;const o=AC.createOscillator(),g=AC.createGain();o.type="triangle";o.frequency.setValueAtTime(660,AC.currentTime);o.frequency.setValueAtTime(990,AC.currentTime+.12);g.gain.setValueAtTime(.0001,AC.currentTime);g.gain.exponentialRampToValueAtTime(.25,AC.currentTime+.02);g.gain.exponentialRampToValueAtTime(.0001,AC.currentTime+.5);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.55)}catch(e){}}
+function drawScreen(){const all=list(),cnt=k=>all.filter(x=>(x.st||"new")===k).length,who=new Set(all.map(x=>x.u)).size;
+ const C=$("ctr");C.textContent="";[[all.length,"cəmi bildiriş"],[cnt("new")+cnt("doing"),"açıq"],[cnt("done"),"düzəldildi"],[who,"komanda üzvü yazdı"]].forEach(([n,t])=>{const d=el("div");d.append(el("b","",n),el("span","",t));C.appendChild(d)});
+ const fresh=[];[["c1",["new"],"n1"],["c2",["doing"],"n2"],["c3",["done","wont"],"n3"]].forEach(([id,sts,nid])=>{const box=$(id);box.textContent="";const its=all.filter(x=>sts.includes(x.st||"new"));if(id==="c3")its.sort((a,b)=>(b.fx||b.c||0)-(a.fx||a.c||0));$(nid).textContent=its.length;
+  its.slice(0,7).forEach(x=>{const a=byId[x.u],kd=(KINDS.find(z=>z[0]===x.kd)||["",""])[1];const d=el("div","it c-"+(x.st||"new"));const t=el("div");t.append(el("span","no","#"+(x.no||"?")),document.createTextNode(kd.split(" ")[0]+" "+x.t.slice(0,80)));const m=el("div","m",(a?a.n:(x.n||"?"))+" · "+(x.w||"")+" · "+(x.dv==="tel"?"📱":"💻")+" · "+ago(x.c||0)+(x.vt&&Object.keys(x.vt).length?" · 👍"+Object.keys(x.vt).length:""));d.append(t,m);if(seen&&!seen.has(x.k))d.classList.add("fresh");box.appendChild(d)})});
+ const nk=new Set(all.map(x=>x.k));if(seen&&[...nk].some(k=>!seen.has(k)))beep();seen=nk;
+ drawTerm($("term2"),7)}
+function startScreen(){document.body.classList.add("screen");$("scr").classList.remove("hide");$("login").classList.add("hide");$("app").classList.add("hide");$("jl").textContent=BASE.replace(/^https?:\/\//,"").replace(/^file:\/\/\//,"");try{$("jq").innerHTML=qrSvg(BASE)}catch(e){}
+ const tick=()=>{const d=new Date();$("clk").textContent=d.toLocaleTimeString("az",{hour:"2-digit",minute:"2-digit",second:"2-digit"})};tick();setInterval(tick,1000);
+ $("hint").classList.remove("hide");document.addEventListener("click",()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();AC.resume();$("hint").classList.add("hide")}catch(e){}},{once:false});
+ load();setInterval(load,3000)}
+drawLogin();initForm();initCode();
+if(SCREEN){startScreen()}else{if(ME)start();else $("login").classList.remove("hide");
+load();setInterval(()=>{if(document.visibilityState==="visible"&&!document.activeElement.matches("input,textarea,select"))load()},6000)}
+})();
+</script>
+</body>
+</html>

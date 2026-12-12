@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMİLAGROS 2.0 — Canlı yarış (proyektor)</title>
+<meta name="theme-color" content="#140a33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M16 2 26 13 16 30 6 13Z%22 fill=%22%239b5cff%22 stroke=%22%23f0c463%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/ekran.css">
+</head>
+<body>
+<svg class="dial" viewBox="-100 -100 200 200" aria-hidden="true" id="dial"></svg>
+<header class="top">
+  <div class="brand"><p class="wordmark">LUMILAGROS</p><p class="sub">Canlı yarış — virtual dünya, gerçək yarış</p><p class="slogan">Zəka ilə düşün, inamla irəlilə, biliklə işıqlan, uğura çat!</p></div>
+  <div class="meta">
+    <p class="live" id="live"><i></i><span>Qoşulur…</span></p>
+    <p class="clock" id="clock">--:--</p>
+  </div>
+  <figure class="join"><div id="qr"></div><figcaption>Telefonla qoşul<br><b id="joinurl"></b></figcaption></figure>
+</header>
+<div class="jf hide" id="jf"></div>
+<main id="teams" class="teams"></main>
+<p class="hostbar hide" id="host"></p>
+<footer class="ticker"><h2>Son hadisələr</h2><ol id="tick"></ol></footer>
+<div class="tools"><button id="snd" aria-pressed="false">Səs: bağlı</button><button id="full">Tam ekran</button><button id="reset">Nəticələri sıfırla</button></div>
+<script src="js/qr.js"></script>
+<script type="module" src="js/ekran.js"></script>
+</body>
+</html>

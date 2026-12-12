@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>LUMİLAGROS 2.0 — Zamanın itmiş kristalları</title>
+<meta name="theme-color" content="#140a33">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Cpath d=%22M16 2 26 13 16 30 6 13Z%22 fill=%22%239b5cff%22 stroke=%22%23f0c463%22 stroke-width=%222%22/%3E%3C/svg%3E">
+<meta name="description" content="LUMİLAGROS 2.0 — 8-ci sinif riyaziyyat macərası: beş kristal hissəni tap, Zaman Qülləsinin saatını yenidən işə sal.">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/game.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
+</head>
+<body>
+<canvas id="cv" aria-label="Oyun dünyası"></canvas>
+<div id="flash" aria-hidden="true"></div>
+
+<!-- HUD -->
+<div id="hud" class="hide">
+  <div class="hud-l">
+    <span class="pill parts" id="hp"></span>
+    <span class="pill" id="hs"></span>
+  </div>
+  <div class="hud-r">
+    <button class="pill icon" id="rmb" aria-label="Otaq"></button>
+    <button class="pill icon" id="rkb" aria-label="Yarış cədvəli"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 3.5 2 3.5H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg><b>Yarış</b></button>
+    <button class="pill icon" id="lkb" aria-label="Qülləyə bax"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21h8M10 21V9h4v12M9 9l3-6 3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="12" cy="13" r="1.2" fill="currentColor"/></svg></button>
+    <button class="pill icon" id="pbtn" aria-label="Pauza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+    <button class="pill icon" id="mute" aria-label="Səs" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="w" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="x" d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+</div>
+<canvas id="mm" class="hide" width="300" height="300" aria-label="Xəritə — böyütmək üçün toxun"></canvas>
+<div id="tgt" class="hide" aria-hidden="true"><b id="tga">▲</b><svg viewBox="0 0 24 32" width="22" height="30"><path d="M12 1 21 11 12 31 3 11Z" fill="#c79bff" stroke="#fff3d0" stroke-width="1.6" stroke-linejoin="round"/><path d="M3 11h18M12 1 8.5 11 12 31 15.5 11z" fill="none" stroke="#fff3d0" stroke-width=".9" opacity=".8"/></svg><span id="tdist"></span></div>
+<div id="joy" class="hide"><b id="kn"></b></div>
+<button class="act hide" id="act"></button>
+<button class="round hide" id="jb" aria-label="Tullan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button class="round hide" id="wv" aria-label="Əl yellə"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V6.5a1.5 1.5 0 013 0V12m0-6.5V4.5a1.5 1.5 0 013 0V12m0-5.5a1.5 1.5 0 013 0V14c0 4-2.7 7-6.5 7S5 18.5 4.2 15.5L3 11.8a1.4 1.4 0 012.6-1L8 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<div id="side" class="hide"><button class="btn small hide" id="solobtn">Son səhnəni oyna</button><button class="btn small" id="balb">Balkona çıx</button><button class="btn small hide" id="sgb">İşıq siqnalı göndər</button></div>
+<button class="btn hide" id="jfb">İşığını saata göndər</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- question sheet -->
+<section id="qp" class="hide" aria-labelledby="qt">
+  <header class="qh"><h2 id="qt"></h2><button id="qc" aria-label="Bağla"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></header>
+  <div id="qbody"></div>
+  <p id="qm" aria-live="polite"></p>
+  <button class="btn ghost hide" id="hintb">Başımdakı işıq: ipucu</button>
+</section>
+
+<!-- teacher panel -->
+<aside id="tp" class="hide" aria-label="Müəllim paneli">
+  <header><h3>Müəllim paneli</h3><span id="tpn"></span><button id="tpmin" class="mini" aria-label="Paneli kiçilt">—</button></header>
+  <div id="tb"></div>
+  <div class="tpb">
+    <button class="btn small" id="tjf">Birgə finalı başlat</button>
+    <button class="btn small ghost" id="tcl">Finalı tamamla</button>
+    <button class="btn small" id="tws">Hamı salam versin</button>
+    <button class="btn small ghost" id="tka">Hamını otaqdan çıxar</button>
+    <a class="btn small" id="tscr" href="ekran.html" target="_blank" rel="noopener">Proyektor ekranı</a>
+    <a class="btn small ghost" id="tbug" href="bugs.html#screen" target="_blank" rel="noopener">Lövhə ekranı</a>
+  </div>
+</aside>
+
+<!-- splash -->
+<div class="ov splash" id="splash">
+  <div class="splash-in">
+    <p class="kicker">8İ sinfinin təqdimatında</p>
+    <h1 class="wordmark" aria-label="LUMİLAGROS">LUMILAGROS</h1>
+    <p class="tag">Zamanın itmiş kristalları</p>
+    <div class="orn" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z" fill="currentColor"/></svg><i></i></div>
+    <button class="btn big" id="startbtn" disabled>Macəranı başlat</button>
+    <p class="sm" id="loadmsg">Dünya yüklənir…</p>
+    <p class="sm motto">Virtual dünya — gerçək yarış</p>
+    <p class="slogan">Zəka ilə düşün, inamla irəlilə, biliklə işıqlan, uğura çat!</p>
+  </div>
+</div>
+
+<!-- cinematic letterbox -->
+<div id="cine" class="hide"><i class="bar t"></i><i class="bar b"></i><p id="sub"></p><button id="skip" class="mini-btn">Keç</button></div>
+
+<!-- character select -->
+<div class="ov select hide" id="select">
+  <div class="panel">
+    <p class="wordmark small" aria-hidden="true">LUMILAGROS</p>
+    <p class="modebadge hide" id="modebadge">Sınaq rejimi: nəticələr əsas yarışa düşmür</p>
+    <div class="who">
+      <button class="nav" id="chPrev" aria-label="Əvvəlki personaj"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <div class="whotxt"><h2 id="chName"></h2><p class="pow" id="chPow"></p><p id="chDesc"></p></div>
+      <button class="nav" id="chNext" aria-label="Növbəti personaj"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+    <div class="dots" role="group" aria-label="Personajlar"><button class="chdot" aria-label="ZƏKA"></button><button class="chdot" aria-label="İNAM"></button><button class="chdot" aria-label="İŞIQ"></button><button class="chdot" aria-label="UĞUR"></button><span id="chIdx"></span></div>
+    <label class="f"><span>Adın</span><input id="nm" maxlength="16" placeholder="Məsələn: Aysel" autocomplete="off"></label>
+    <div class="f"><span>Komandan</span>
+      <div class="teams" role="group" aria-label="Komanda"><button class="team on" data-code="8a">8A</button><button class="team" data-code="8b">8B</button><button class="team" data-code="8c">8C</button><button class="team host" data-code="8i">8İ · ev sahibi (yarışdan kənar)</button></div>
+      <input id="rc" maxlength="20" placeholder="və ya başqa sinif kodu" autocomplete="off" aria-label="Başqa sinif kodu">
+    </div>
+    <button class="btn big" id="go">Macəraya başla</button>
+    <div id="tpinbox" class="hide f"><span>Müəllim PIN-i</span><input id="tpin" type="password" maxlength="20" autocomplete="off" aria-describedby="tpinmsg"><p id="tpinmsg" class="sm" aria-live="polite"></p></div>
+    <button class="btn ghost hide" id="tgo">Müəllim kimi qoşul (izləmə)</button>
+    <p id="solo" class="hide sm"></p>
+    <p class="sm foot"><a href="bugs.html" target="_blank" rel="noopener">Xəta tapdın? Komanda lövhəsinə yaz</a></p>
+  </div>
+</div>
+
+<!-- race -->
+<div class="ov hide" id="rk"><div class="card"><h3>Yarış</h3><ol id="rkl" class="rank"></ol><p id="rkm"></p><button class="btn" id="rkx">Bağla</button></div></div>
+<!-- kicked -->
+<div class="ov hide" id="kick"><div class="card"><h3>Otaqdan çıxarıldın</h3><p class="sm">Müəllim səni birgə otaqdan çıxardı. Nəticələrin cihazında qalır. Hazır olanda yenidən qoşula bilərsən.</p><button class="btn" id="kickgo">Yenidən qoşul</button></div></div>
+<!-- pause -->
+<div class="ov hide" id="pz"><div class="card">
+  <h3>Pauza</h3>
+  <button class="btn" id="resume">Davam et</button>
+  <div class="setrow"><span>Səs</span><button class="btn small ghost" id="sndq">Səsi bağla</button></div>
+  <div class="setrow"><span>Qrafika</span><div class="seg"><button data-q="high">Yüksək</button><button data-q="med">Orta</button><button data-q="low">Aşağı</button></div></div>
+  <div class="values"><h4>Lumilagros dəyərləri</h4><ul><li><b>Əməkdaşlıq</b> — birgə finalda hər kəsin işığı saatı işə salır.</li><li><b>Dostluq</b> — yoldaşına əl yellə, çətinlikdə yol göstər.</li><li><b>Hörmət</b> — hər komandanın uğuru alqışa layiqdir.</li><li><b>Dürüst yarış</b> — cavabı özün tap; ipucu almaq ayıb deyil.</li><li><b>Elmə dəyər</b> — hər kristal bir bilikdir.</li></ul></div>
+  <p class="sm">Telefonda: sol tərəfdə sürüşdür — yeri, sağ tərəfdə sürüşdür — kameranı çevir. Kompüterdə: WASD — yeri, Shift — yavaş, Boşluq — tullan, E — hərəkət, G — əl yellə, M — xəritə.</p>
+</div></div>
+<!-- results -->
+<div class="ov hide" id="cl"><div class="card result">
+  <p class="sm">Zaman yenidən başladı</p>
+  <div class="win" id="clw"></div>
+  <p class="sm">Lumilaqrosun Zaman Ustası</p>
+  <div class="stats"><div><b id="clp"></b>hissə</div><div><b id="cls"></b>xal</div></div>
+  <p id="clr"></p>
+  <div class="lid"><i></i><i></i>Daxili Çarxı hərəkətə gətirən sizin işığınız idi.</div>
+  <p class="natl">Azərbaycan şagirdlərinin yaradıcılığından doğan virtual dünya</p>
+  <p class="slogan">Zəka ilə düşün, inamla irəlilə, biliklə işıqlan, uğura çat!</p>
+  <button class="btn" id="clx">Bağla</button>
+</div></div>
+
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
