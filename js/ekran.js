@@ -82,13 +82,18 @@ function crystalSVG(prog, col, id) {
 }
 function render() {
   if (!dirty) return; dirty = false;
-  const S = TEAMS.map(teamStats), order = [...S].sort((a, b) => b.pts - a.pts || b.parts - a.parts || b.fin - a.fin), rk = {};
+  const S = TEAMS.map(teamStats);
+  /* bonus: komandanın bütün (≥5) üzvü finalı bitirəndə +20; bunu ilk bitirən komandaya əlavə +30 */
+  S.forEach(s => { s.base = s.pts; s.bonus = 0; s.done = s.N >= 5 && s.fin >= s.N; s.tEnd = s.done ? Math.max(...s.pl.map(p => p.ft || 0)) : Infinity; if (s.done) s.bonus = 20; });
+  { const dn = S.filter(s => s.done && isFinite(s.tEnd)); if (dn.length) { const first = dn.reduce((a, b) => (b.tEnd < a.tEnd ? b : a)); first.bonus += 30; } }
+  S.forEach(s => { s.pts = s.base + s.bonus; });
+  const order = [...S].sort((a, b) => b.pts - a.pts || b.parts - a.parts || b.fin - a.fin), rk = {};
   order.forEach((s, i) => { const prev = order[i - 1]; rk[s.team] = !(s.pts || s.parts) ? 0 : (prev && prev.pts === s.pts && prev.parts === s.parts ? rk[prev.team] : i + 1); });
   $("teams").innerHTML = S.map((s, i) => { const col = COL[i % COL.length], r = rk[s.team];
     const top = [...s.pl].sort((a, b) => (b.f - a.f) || b.p - a.p || b.s - a.s).slice(0, 6);
     return `<section class="team" data-t="${s.team}" style="--c:${col}" aria-label="Komanda ${s.team.toUpperCase()}">
       <div class="thead"><span class="tname">${esc(s.team.toUpperCase())}</span>${r ? `<span class="rank r${r}">${ord(r)} yer</span>` : ""}</div>
-      <div class="pts"><b>${s.pts.toLocaleString("az")}</b><span>xal</span></div>
+      <div class="pts"><b>${s.pts.toLocaleString("az")}</b><span>xal${s.bonus ? ` · +${s.bonus} bonus` : ""}</span></div>
       <div class="body"><div class="crys">${crystalSVG(s.prog, col, i)}<span class="pct">${Math.round(s.prog * 100)}%</span></div>
         <div><div class="stats"><div><b>${s.on}</b>onlayn</div><div><b>${s.parts}</b>hissə</div><div><b>${s.fin}</b>final</div></div>
           <ol class="players">${top.length ? top.map((p, k) => `<li class="${p.on ? "" : "off"}"><b>${ROMAN[k] || k + 1}</b><span>${esc(p.n)}${p.f ? '<span class="fin">final</span>' : ""}</span><em><small>${p.p}/5</small> ${p.s}</em></li>`).join("") : '<li class="empty">Komanda hələ qoşulmayıb. QR kodu skan edin və «' + esc(s.team.toUpperCase()) + '» seçin.</li>'}</ol></div></div>
