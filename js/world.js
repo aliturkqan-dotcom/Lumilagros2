@@ -461,7 +461,7 @@ function buildTower(sc, W) {
   // door
   const door = B(new THREE.BoxGeometry(2.8, 4, .5), new THREE.MeshStandardMaterial({ color: 0x2a1a50, emissive: 0x7a4cff, emissiveIntensity: .7 }), 0, 2, 5.95, g);
   const arch = B(new THREE.TorusGeometry(1.6, .22, 8, 20, Math.PI), gold, 0, 4, 6.05, g); B(new THREE.BoxGeometry(.3, 4, .4), gold, -1.6, 2, 6.05, g); B(new THREE.BoxGeometry(.3, 4, .4), gold, 1.6, 2, 6.05, g);
-  T.door = door; glowDecal(0, 0, 7.5, 3.2, 0x7a4cff, .45, g);
+  door.visible = false; T.door = door; glowDecal(0, 0, 7.5, 3.2, 0x7a4cff, .45, g);
   // clock face
   W.shadowy(B(new THREE.CylinderGeometry(3.75, 3.75, .8, 48), stone, 0, 17, 5.55, g)).rotation.x = Math.PI / 2;
   const dial = B(new THREE.CircleGeometry(3.4, 64), new THREE.MeshStandardMaterial({ map: clockFaceTex(1024, { style: "stone" }), roughness: .75, emissive: 0xffd48a, emissiveIntensity: .1 }), 0, 17, 5.97, g); T.dial = dial;
