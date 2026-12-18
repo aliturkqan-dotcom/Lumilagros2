@@ -51,7 +51,7 @@ function stepParticles(dt) {
 /* ---------- state / save ---------- */
 const load = () => { try { return JSON.parse(localStorage.getItem(LS)) || {}; } catch (e) { return {}; } };
 const newS = () => ({ parts: [0, 0, 0, 0, 0], sub: [0, 0, 0, 0, 0], pts: 0, wrong: 0, fin: 0, finT: 0, rt: Date.now(), g1: R(0, 2), d3: 0, q5: null, log: [], k: 0, ks: 0, ls: 0, sg: 0 });
-function save() { const S = G.S; if (TEACH || !S) return; try { const o = load(); o[NAME] = { ch: CH, parts: S.parts, sub: S.sub, pts: S.pts, wrong: S.wrong, fin: S.fin, finT: S.finT, rt: S.rt, g1: S.g1, d3: S.d3, log: S.log.slice(-100), code: CODE }; o.__last = { name: NAME, code: CODE, ch: CH }; localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} }
+function save() { const S = G.S; if (TEACH || !S) return; try { const o = load(); o[NAME + "|" + CODE] = { ch: CH, parts: S.parts, sub: S.sub, pts: S.pts, wrong: S.wrong, fin: S.fin, finT: S.finT, rt: S.rt, g1: S.g1, d3: S.d3, log: S.log.slice(-100), code: CODE }; o.__last = { name: NAME, code: CODE, ch: CH }; localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} }
 G.save = save;
 function hud() { const n = partsN(), S = G.S; $("hp").innerHTML = `<span class="pips">${RN.map((r, k) => `<i class="${S.parts[k] ? "on" : ""}" title="${PN[k]}">${r}</i>`).join("")}</span><b>${n}/5</b>`; $("hs").innerHTML = `${ICON.star}<b>${S.pts}</b> xal`; A.setMusicLevel(n); if (hero && hero.setSun) hero.setSun(S.pts); }
 function pub() { if (!RM || !G.S) return; const S = G.S, Qs = G.Qs; try { const o = { n: NAME, c: CH, p: partsN(), s: S.pts, t: S.rt, f: S.fin ? 1 : 0, ft: S.finT || 0, k: S.k || 0, tr: Qs ? Qs.tries : 0, ks: S.ks || 0, ls: S.ls || 0, sg: S.sg || 0, tch: TEACH ? 1 : 0, tm: CODE, v: 2, qx: Qs && Qs.qtx ? String(Qs.qtx).slice(0, 200) : "", qa: Qs && Qs.qau ? Qs.qau : "" }; if (TEACH) { o.jf = TJ.epoch; o.jp = TJ.phase; o.ko = TJ.ko; o.kl = TJ.kl; o.ka = TJ.ka; o.ws = TJ.ws; } RM.presence(o).catch(() => {}); } catch (e) {} }
@@ -67,7 +67,7 @@ function closeQ() { if (!G.Qs) return; const f = G.Qs.i === 5, qi = G.Qs.i; clos
 function solvedAlready(i) { const S = G.S; return i < 5 ? !!(S.parts[i] || S.sub[i] >= 1) : !!S.fin; }
 function attempt(ok, bad) {
   const Qs = G.Qs, S = G.S;
-  if (ok) { if (solvedAlready(Qs.i)) { snd("ok"); msg("Bu sualı artıq həll etmisən — xal təkrar verilmir", "good"); return 1; } const g = Qs.hint ? 6 : Qs.tries > 0 ? 8 : 10; if (String(CODE).toLowerCase() !== HOST) S.pts += g; S.rt = Date.now(); S.log.push({ st: Qs.i, tries: Qs.tries, hint: Qs.hint, pts: g, t: Date.now() }); snd("ok"); A.vib(40); msg(String(CODE).toLowerCase() === HOST ? "Düzgündür!" : `Düzgündür! +${g} xal`, "good"); hud(); save(); pub(); W.pulse = Math.max(W.pulse, .6); return g; }
+  if (ok) { if (solvedAlready(Qs.i)) { snd("ok"); msg("Bu sualı artıq həll etmisən — xal təkrar verilmir", "good"); return 1; } const g = Qs.hint ? 6 : Qs.tries > 0 ? 8 : 10; S.pts += g; S.rt = Date.now(); S.log.push({ st: Qs.i, tries: Qs.tries, hint: Qs.hint, pts: g, t: Date.now() }); snd("ok"); A.vib(40); msg(`Düzgündür! +${g} xal`, "good"); hud(); save(); pub(); W.pulse = Math.max(W.pulse, .6); return g; }
   Qs.tries++; S.wrong++; snd("bad"); A.vib([60, 40, 60]); W.bump = .4; msg(bad + (Qs.tries >= 2 && !Qs.hint ? " Başındakı işıqdan ipucu ala bilərsən." : " Yenidən sına."), "bad"); if (Qs.tries >= 2 && !Qs.hint) $("hintb").classList.remove("hide"); save(); pub(); return 0;
 }
 function useHint() { const Qs = G.Qs; if (!Qs || Qs.hint || Qs.done) return; Qs.hint = 1; W.pulse = 1; snd("hint"); const t = Qs.hintFn ? Qs.hintFn() : ""; msg(t, "hint"); $("hintb").classList.add("hide"); if (Qs.hintDraw) Qs.hintDraw(); }
@@ -473,7 +473,7 @@ function beacon(ob) {
 
 /* ---------- start ---------- */
 function start() {
-  const o = load()[NAME]; G.S = newS(); const S = G.S; let resumed = false; WSEEN = undefined;
+  const _ld = load(); const o = _ld[NAME + "|" + CODE] || (CODE === HOST ? _ld[NAME] : undefined); G.S = newS(); const S = G.S; let resumed = false; WSEEN = undefined;
   if (o && !TEACH) { S.parts = o.parts || S.parts; S.sub = o.sub || S.sub; S.pts = o.pts || 0; S.wrong = o.wrong || 0; S.fin = o.fin || 0; S.finT = o.finT || 0; S.rt = o.rt || Date.now(); S.g1 = o.g1 === undefined ? S.g1 : o.g1; S.d3 = o.d3 || 0; S.log = o.log || []; resumed = !!(partsN() || S.pts); }
   S.parts.forEach((p, i) => { if (p && !(S.sub[i] >= 1)) S.sub[i] = i === 1 ? 2 : 1; }); setupGate1(); restoreStages();
   // the chosen hero becomes the player; the others leave the stage
