@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="css/ekran.css">
 </head>
 <body>
+<div id="board" class="pane big">
 <svg class="dial" viewBox="-100 -100 200 200" aria-hidden="true" id="dial"></svg>
 <header class="top">
   <div class="brand"><p class="wordmark">LUMILAGROS</p><p class="sub">Canlı yarış — virtual dünya, gerçək yarış</p><p class="slogan">Zəka ilə düşün, inamla irəlilə, biliklə işıqlan, uğura çat!</p></div>
@@ -23,8 +24,33 @@
 <main id="teams" class="teams"></main>
 <p class="hostbar hide" id="host"></p>
 <footer class="ticker"><h2>Son hadisələr</h2><ol id="tick"></ol></footer>
-<div class="tools"><button id="snd" aria-pressed="false">Səs: bağlı</button><button id="full">Tam ekran</button><button id="reset">Nəticələri sıfırla</button></div>
+<div class="tools"><button id="snd" aria-pressed="false">Səs: bağlı</button><button id="gview">Oyun pəncərəsi</button><button id="winb">Qalibi elan et</button><button id="winc">Elanı ləğv et</button><button id="full">Tam ekran</button><button id="reset">Nəticələri sıfırla</button></div>
+</div>
+<div id="gamepane" class="pane hide"><iframe id="gframe" title="Oyun" allow="autoplay"></iframe></div>
+<div id="swap" class="hide" title="Böyüt"><span>Böyüt</span></div>
 <script src="js/qr.js"></script>
 <script type="module" src="js/ekran.js"></script>
+<script>
+(function(){
+  var board=document.getElementById("board"),gp=document.getElementById("gamepane"),fr=document.getElementById("gframe"),sw=document.getElementById("swap"),btn=document.getElementById("gview");
+  var shown=false,bigIsBoard=true;
+  function lay(){
+    if(!shown){gp.classList.add("hide");sw.classList.add("hide");board.className="pane big";return;}
+    gp.classList.remove("hide");sw.classList.remove("hide");
+    board.className="pane "+(bigIsBoard?"big":"small");
+    gp.className="pane "+(bigIsBoard?"small":"big");
+    btn.textContent="Oyun pəncərəsini bağla";
+    sw.style.pointerEvents="auto";
+    if(!bigIsBoard){sw.style.cssText="";}
+  }
+  btn.onclick=function(){
+    if(!shown){ if(!fr.getAttribute("src")) fr.setAttribute("src","index.html#muellim"); shown=true; bigIsBoard=true; }
+    else { shown=false; btn.textContent="Oyun pəncərəsi"; }
+    lay();
+  };
+  sw.onclick=function(){ bigIsBoard=!bigIsBoard; lay(); };
+  document.addEventListener("keydown",function(e){ if(shown&&(e.key==="Tab"||e.key==="F2")&&!e.ctrlKey){ if(e.key==="F2"){e.preventDefault();bigIsBoard=!bigIsBoard;lay();} } });
+})();
+</script>
 </body>
 </html>
