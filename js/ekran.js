@@ -2,8 +2,8 @@
    Hər komanda = sinif kodu (otaq). Standart: 8a, 8b, 8c. Dəyişmək üçün: ekran.html?t=8a,8b,8c
    Ekran yalnız oxuyur, bazaya heç nə yazmır. Telefonu yatan şagirdin xalı itməsin deyə,
    görülən ən yüksək nəticə bu kompüterdə yadda saxlanılır ("Nəticələri sıfırla" ilə təmizlənir). */
-import { watchRoom } from "./net.js";
-import { REJIM, TEAMS as DEF_TEAMS, HOST, roomCode, plausiblePts, DEV } from "./config.js";
+import { watchRoom, DB } from "./net.js";
+import { REJIM, TEAMS as DEF_TEAMS, HOST, roomCode, CONTROL_ROOM, plausiblePts, DEV } from "./config.js";
 const $ = id => document.getElementById(id);
 const qs = new URLSearchParams(location.search);
 const TEAMS = (qs.get("t") || DEF_TEAMS.join(",")).split(",").map(s => s.trim().toLowerCase().replace(/[^a-z0-9-]/g, "")).filter(Boolean).slice(0, 4);
@@ -92,7 +92,7 @@ function render() {
   $("teams").innerHTML = S.map((s, i) => { const col = COL[i % COL.length], r = rk[s.team];
     const top = [...s.pl].sort((a, b) => (b.f - a.f) || b.p - a.p || b.s - a.s).slice(0, 6);
     return `<section class="team" data-t="${s.team}" style="--c:${col}" aria-label="Komanda ${s.team.toUpperCase()}">
-      <div class="thead"><span class="tname">${esc(s.team.toUpperCase())}</span>${r ? `<span class="rank r${r}">${ord(r)} yer</span>` : ""}</div>
+      <div class="thead"><span class="tname">${esc(s.team.toUpperCase())}</span>${FINST && FINST.w === s.team ? `<span class="rank r1">★ QALİB</span>` : (r ? `<span class="rank r${r}">${ord(r)} yer</span>` : "")}</div>
       <div class="pts"><b>${s.pts.toLocaleString("az")}</b><span>xal${s.bonus ? ` · +${s.bonus} bonus` : ""}</span></div>
       <div class="body"><div class="crys">${crystalSVG(s.prog, col, i)}<span class="pct">${Math.round(s.prog * 100)}%</span></div>
         <div><div class="stats"><div><b>${s.on}</b>onlayn</div><div><b>${s.parts}</b>hissə</div><div><b>${s.fin}</b>final</div></div>
@@ -111,6 +111,16 @@ setInterval(() => { const d = new Date(); $("clock").textContent = String(d.getH
 setInterval(() => { dirty = true; }, 15000);
 const setLive = () => { const ok = TEAMS.every(t => LIVE[t] === true), bad = TEAMS.some(t => LIVE[t] === false); const el = $("live"); el.className = "live " + (ok ? "on" : bad ? "off" : ""); el.querySelector("span").textContent = ok ? "Canlı" : bad ? "Bağlantı yoxdur — yenidən cəhd edilir" : "Qoşulur…"; };
 [...TEAMS, HOST].forEach(t => { watchRoom(roomCode(t), (st, now, err) => { if (t !== HOST) LIVE[t] = !err; setLive(); if (!err) ingest(t, st, now); }); });
+/* qalib elanı: nəzarət otağı */
+let FINST = null;
+watchRoom(roomCode(CONTROL_ROOM), (st, now, err) => { if (err || !st) return; const f = st.fin; FINST = f && +f.on === 1 ? { w: String(f.w || "").toLowerCase() } : null; dirty = true; });
+async function sendFin(on, w) { try { await fetch(DB + "/rooms/" + roomCode(CONTROL_ROOM) + "/fin.json", { method: "PUT", body: JSON.stringify({ on: on ? 1 : 0, w: w || "", ts: { ".sv": "timestamp" } }) }); } catch (x) {} }
+let CONF = 0;
+$("winb").onclick = () => { const b = $("winb"); if (!CONF) { CONF = 1; b.textContent = "Əminsiniz? Yenidən basın"; setTimeout(() => { CONF = 0; b.textContent = "Qalibi elan et"; }, 5000); return; }
+  CONF = 0; b.textContent = "Qalibi elan et"; const S = TEAMS.map(teamStats); S.forEach(s => { s.base = s.pts; s.bonus = 0; s.done = s.N >= 5 && s.fin >= s.N; s.tEnd = s.done ? Math.max(...s.pl.map(p => p.ft || 0)) : Infinity; if (s.done) s.bonus = 20; });
+  { const dn = S.filter(s => s.done && isFinite(s.tEnd)); if (dn.length) { const first = dn.reduce((a, c) => (c.tEnd < a.tEnd ? c : a)); first.bonus += 30; } }
+  S.forEach(s => { s.pts = s.base + s.bonus; }); const top = [...S].sort((a, c) => c.pts - a.pts || c.parts - a.parts || c.fin - a.fin)[0]; if (top) sendFin(1, top.team); };
+$("winc").onclick = () => { sendFin(0, ""); };
 render();
 $("snd").onclick = () => { SOUND = !SOUND; $("snd").textContent = SOUND ? "Səs: açıq" : "Səs: bağlı"; $("snd").setAttribute("aria-pressed", SOUND ? "true" : "false"); chime(); };
 $("full").onclick = () => { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); } catch (e) {} };

@@ -8,6 +8,10 @@ export const TEAMS = ["8a", "8b", "8c"];
 /* Ev sahibi sinif (8İ): yarışdan kənardır, reytinqə daxil edilmir. Yarış bitməyəndə birgə finalı bunlar tamamlayır. */
 export const HOST = "8i";
 export const roomCode = c => (REJIM === "sinaq" ? "sinaq-" : "") + c;
+/* Yarış boyu hər komanda öz otağında oynayır. Yarışın sonunda qalib elan olunanda hamı bir "final" otağında toplaşır. */
+export const FINAL_ROOM = "final";
+export const CONTROL_ROOM = "kontrol";
+export const roomOfTeam = c => c;
 /* Müəllim PIN-i burada açıq yazılmır — yalnız SHA-256 izi saxlanılır. */
 export const TEACHER_SALT = "lumilagros-2|";
 export const TEACHER_HASH = "1e71f516ac032688aac3ca38c7a3c7941b5dee364c3cfcdcf0f56eae5670e5dd";

@@ -5,8 +5,8 @@ import { buildWorld, STG, OB, ANN, TW, IN0, H, setBanner, setWinner, R } from ".
 import { buildStages, setupGate1, restoreStages, stageAnim, closeStageVisuals, STAGE_FN, dig2, PN, RN, angd, clamp } from "./stages.js";
 import { Character, CHARS, UI_ORDER } from "./characters.js";
 import * as A from "./audio.js";
-import { joinRoom, isTeacherLink, MY_ID } from "./net.js";
-import { REJIM, roomCode, plausiblePts, DEV, checkPin, SLOGAN, NATIONAL } from "./config.js";
+import { joinRoom, isTeacherLink, MY_ID, watchRoom } from "./net.js";
+import { REJIM, roomCode, roomOfTeam, FINAL_ROOM, CONTROL_ROOM, HOST, plausiblePts, DEV, checkPin, SLOGAN, NATIONAL } from "./config.js";
 
 const $ = id => document.getElementById(id);
 export const ord = n => { const d = n % 10 ? n % 10 : n % 100 ? n % 100 : 100; const m = { 1: "ci", 2: "ci", 3: "cü", 4: "cü", 5: "ci", 6: "cı", 7: "ci", 8: "ci", 9: "cu", 10: "cu", 20: "ci", 30: "cu", 40: "cı", 50: "ci", 60: "cı", 70: "ci", 80: "ci", 90: "cı", 100: "cü" }; return n + "-" + (m[d] || "ci"); };
@@ -54,7 +54,7 @@ const newS = () => ({ parts: [0, 0, 0, 0, 0], sub: [0, 0, 0, 0, 0], pts: 0, wron
 function save() { const S = G.S; if (TEACH || !S) return; try { const o = load(); o[NAME] = { ch: CH, parts: S.parts, sub: S.sub, pts: S.pts, wrong: S.wrong, fin: S.fin, finT: S.finT, rt: S.rt, g1: S.g1, d3: S.d3, log: S.log.slice(-100), code: CODE }; o.__last = { name: NAME, code: CODE, ch: CH }; localStorage.setItem(LS, JSON.stringify(o)); } catch (e) {} }
 G.save = save;
 function hud() { const n = partsN(), S = G.S; $("hp").innerHTML = `<span class="pips">${RN.map((r, k) => `<i class="${S.parts[k] ? "on" : ""}" title="${PN[k]}">${r}</i>`).join("")}</span><b>${n}/5</b>`; $("hs").innerHTML = `${ICON.star}<b>${S.pts}</b> xal`; A.setMusicLevel(n); if (hero && hero.setSun) hero.setSun(S.pts); }
-function pub() { if (!RM || !G.S) return; const S = G.S, Qs = G.Qs; try { const o = { n: NAME, c: CH, p: partsN(), s: S.pts, t: S.rt, f: S.fin ? 1 : 0, ft: S.finT || 0, k: S.k || 0, tr: Qs ? Qs.tries : 0, ks: S.ks || 0, ls: S.ls || 0, sg: S.sg || 0, tch: TEACH ? 1 : 0, v: 2, qx: Qs && Qs.qtx ? String(Qs.qtx).slice(0, 200) : "", qa: Qs && Qs.qau ? Qs.qau : "" }; if (TEACH) { o.jf = TJ.epoch; o.jp = TJ.phase; o.ko = TJ.ko; o.kl = TJ.kl; o.ka = TJ.ka; o.ws = TJ.ws; } RM.presence(o).catch(() => {}); } catch (e) {} }
+function pub() { if (!RM || !G.S) return; const S = G.S, Qs = G.Qs; try { const o = { n: NAME, c: CH, p: partsN(), s: S.pts, t: S.rt, f: S.fin ? 1 : 0, ft: S.finT || 0, k: S.k || 0, tr: Qs ? Qs.tries : 0, ks: S.ks || 0, ls: S.ls || 0, sg: S.sg || 0, tch: TEACH ? 1 : 0, tm: CODE, v: 2, qx: Qs && Qs.qtx ? String(Qs.qtx).slice(0, 200) : "", qa: Qs && Qs.qau ? Qs.qau : "" }; if (TEACH) { o.jf = TJ.epoch; o.jp = TJ.phase; o.ko = TJ.ko; o.kl = TJ.kl; o.ka = TJ.ka; o.ws = TJ.ws; } RM.presence(o).catch(() => {}); } catch (e) {} }
 
 /* ---------- questions ---------- */
 function openStage(i) {
@@ -67,7 +67,7 @@ function closeQ() { if (!G.Qs) return; const f = G.Qs.i === 5, qi = G.Qs.i; clos
 function solvedAlready(i) { const S = G.S; return i < 5 ? !!(S.parts[i] || S.sub[i] >= 1) : !!S.fin; }
 function attempt(ok, bad) {
   const Qs = G.Qs, S = G.S;
-  if (ok) { if (solvedAlready(Qs.i)) { snd("ok"); msg("Bu sualı artıq həll etmisən — xal təkrar verilmir", "good"); return 1; } const g = Qs.hint ? 6 : Qs.tries > 0 ? 8 : 10; S.pts += g; S.rt = Date.now(); S.log.push({ st: Qs.i, tries: Qs.tries, hint: Qs.hint, pts: g, t: Date.now() }); snd("ok"); A.vib(40); msg(`Düzgündür! +${g} xal`, "good"); hud(); save(); pub(); W.pulse = Math.max(W.pulse, .6); return g; }
+  if (ok) { if (solvedAlready(Qs.i)) { snd("ok"); msg("Bu sualı artıq həll etmisən — xal təkrar verilmir", "good"); return 1; } const g = Qs.hint ? 6 : Qs.tries > 0 ? 8 : 10; if (String(CODE).toLowerCase() !== HOST) S.pts += g; S.rt = Date.now(); S.log.push({ st: Qs.i, tries: Qs.tries, hint: Qs.hint, pts: g, t: Date.now() }); snd("ok"); A.vib(40); msg(String(CODE).toLowerCase() === HOST ? "Düzgündür!" : `Düzgündür! +${g} xal`, "good"); hud(); save(); pub(); W.pulse = Math.max(W.pulse, .6); return g; }
   Qs.tries++; S.wrong++; snd("bad"); A.vib([60, 40, 60]); W.bump = .4; msg(bad + (Qs.tries >= 2 && !Qs.hint ? " Başındakı işıqdan ipucu ala bilərsən." : " Yenidən sına."), "bad"); if (Qs.tries >= 2 && !Qs.hint) $("hintb").classList.remove("hide"); save(); pub(); return 0;
 }
 function useHint() { const Qs = G.Qs; if (!Qs || Qs.hint || Qs.done) return; Qs.hint = 1; W.pulse = 1; snd("hint"); const t = Qs.hintFn ? Qs.hintFn() : ""; msg(t, "hint"); $("hintb").classList.add("hide"); if (Qs.hintDraw) Qs.hintDraw(); }
@@ -81,15 +81,38 @@ function givePart(i) {
 Object.assign(G, { attempt, done, closeQ, givePart, msg });
 
 /* ---------- room / multiplayer ---------- */
-let CONN = 0, RMERR = "";
-function roomUi() { const b = $("rmb"); if (!b) return; if (RM) { const o = PEERS.filter(p => !p.isMe).length; b.innerHTML = `${ICON.people}<b>${o + 1}</b>`; b.classList.remove("warn"); b.title = "Otaq: " + CODE.toUpperCase() + " — " + (o + 1) + " nəfər"; } else { b.innerHTML = `${ICON.people}<b>tək</b>`; b.classList.add("warn"); b.title = "Otağa qoşulmayıb"; } }
+let CONN = 0, RMERR = "", ROOMN = "", FIN = null, CTL = null;
+function roomUi() { const b = $("rmb"); if (!b) return; if (RM) { const o = PEERS.filter(p => !p.isMe).length; b.innerHTML = `${ICON.people}<b>${o + 1}</b>`; b.classList.remove("warn"); b.title = "Otaq: " + (CODE_SHOW || CODE.toUpperCase()) + " — " + (o + 1) + " nəfər"; } else { b.innerHTML = `${ICON.people}<b>tək</b>`; b.classList.add("warn"); b.title = "Otağa qoşulmayıb"; } }
 async function connect() {
   if (CONN) return; CONN = 1; RMERR = "";
-  try { RM = await Promise.race([joinRoom(roomCode(CODE)), new Promise((_, x) => setTimeout(() => x("otaq xidməti cavab vermir"), 6000))]); PEERS = RM.peers(); RM.onPeers(c => { PEERS = c.peers; onPeers(); roomUi(); }); pub(); }
+  try { RM = await Promise.race([joinRoom(roomCode(ROOMN || roomOfTeam(CODE))), new Promise((_, x) => setTimeout(() => x("otaq xidməti cavab vermir"), 6000))]); PEERS = RM.peers(); RM.onPeers(c => { PEERS = c.peers; onPeers(); roomUi(); }); pub(); }
   catch (e) { RM = null; RMERR = String(e && e.message || e); }
   CONN = 0; $("solo").classList.toggle("hide", !!RM); $("solo").textContent = RM ? "" : "Tək oyun rejimi: digər şagirdlər görünmür. " + RMERR; roomUi();
 }
 setInterval(() => { if (G.S && !RM && !CONN && !KICK) connect(); else roomUi(); }, 8000);
+
+/* ---------- final meydanı: qalib elan olunanda hamı bir otağa toplaşır ---------- */
+function watchControl() {
+  if (CTL) return; let base = null;
+  try { CTL = watchRoom(roomCode(CONTROL_ROOM), (st, now, err) => { if (err || !st) return; const f = st.fin; const ts = f ? +f.ts || 0 : 0;
+    if (base === null) { base = ts; return; }              /* səhifə açılanda mövcud elan nəzərə alınmır */
+    if (!f || ts === base) return; base = ts;
+    if (+f.on === 1 && !FIN) gotoFinal(String(f.w || "").toLowerCase()); }); } catch (e) {}
+}
+async function gotoFinal(win) {
+  if (FIN || !G.S) return; FIN = { win };
+  try { if (G.Qs) closeQ(); } catch (e) {}
+  try { RM && RM.leave(); } catch (e) {} RM = null; PEERS = []; KICK = 0; try { syncGhosts(); } catch (e) {}
+  ROOMN = FINAL_ROOM; CODE_SHOW = "FİNAL"; await connect();
+  try { if (W.inside) exitTower(); if (W.balc) toBalcony(); } catch (e) {}
+  const a = Math.random() * Math.PI * 2, r = 5 + Math.random() * 6, x = +(Math.sin(a) * r).toFixed(1), z = +(10 + Math.cos(a) * r).toFixed(1);
+  try { W.hero.position.set(x, H(x, z), z); W.vx = W.vz = 0; } catch (e) {}
+  if (win && String(CODE).toLowerCase() === win) { try { const s = glowSprite(0xffd45a, 7, .5); s.position.set(0, 2.4, 0); W.hero.add(s); } catch (e) {} toast("★ Sizin komanda qalib oldu: " + win.toUpperCase() + "!"); }
+  else toast("Final meydanı. Qalib komanda: " + (win ? win.toUpperCase() : "?"));
+  try { const b = document.createElement("div"); b.id = "finb"; b.textContent = "★ Qalib komanda: " + (win ? win.toUpperCase() : "?") + " ★"; b.style.cssText = "position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:60;padding:.5rem 1.4rem;border-radius:999px;background:linear-gradient(180deg,#ffe6a6,#d49a35);color:#2a1660;font:700 1.3rem Cinzel,serif;box-shadow:0 0 30px rgba(240,196,99,.7);pointer-events:none"; document.body.appendChild(b); } catch (e) {}
+  try { snd("star"); } catch (e) {}
+}
+let CODE_SHOW = "";
 function players() {
   const out = [], S = G.S, Qs = G.Qs; if (S && !TEACH) out.push({ me: 1, peer: "~me", n: NAME, p: partsN(), s: S.pts, t: S.rt, f: S.fin ? 1 : 0, ft: S.finT || 0, k: S.k || 0, tr: Qs ? Qs.tries : 0, ks: S.ks || 0, ls: S.ls || 0 });
   PEERS.forEach(p => { const d = p.presence; if (p.isMe || !d || d.tch || typeof d.n !== "string") return; const pp = Math.min(5, Math.max(0, +d.p || 0)); out.push({ sus: (+d.s || 0) > plausiblePts(d.s, d.p, d.f) || (+d.p || 0) > 5, peer: p.peer, n: d.n.slice(0, 16), p: pp, s: plausiblePts(d.s, d.p, d.f), t: +d.t || 0, f: d.f ? 1 : 0, ft: +d.ft || 0, k: +d.k || 0, tr: +d.tr || 0, ks: +d.ks || 0, ls: d.ls ? 1 : 0 }); });
@@ -111,8 +134,10 @@ function syncGhosts() {
   PEERS.forEach(p => { const d = p.presence; if (p.isMe || !d || d.tch || typeof d.n !== "string" || !isFinite(d.x) || !isFinite(d.z)) return; const id = p.peer; seen[id] = 1; let q = GH[id]; const c = [0, 1, 2, 3].includes(d.c) ? d.c : 0, nm = d.n.slice(0, 16);
     if (!q || q.c !== c) { if (!q && cnt >= 40) return; if (q) sc.remove(q.ch.root); else cnt++; const ch = new Character(c, { shadows: false }); sc.add(ch.root); q = GH[id] = { ch, c, nm: null, x: +d.x, z: +d.z, y: 0, ry: 0, sg: d.sg || 0, ls: d.ls ? 1 : 0, wvT: d.wv || 0, wave: 0, sp: 0 }; ch.root.position.set(+d.x, H(+d.x, +d.z), +d.z);
       q.far = glowSprite(CHARS[c].lamp, 2.4, .9); q.far.visible = false; sc.add(q.far); q.pool = mkLightPool(CHARS[c].lamp); }
-    if (q.nm !== nm) { q.nm = nm; q.ch.addNameTag(nm); } q.ch.setSun(plausiblePts(d.s, d.p, d.f));
-    if (d.wv && d.wv !== q.wvT) { q.wvT = d.wv; q.wave = 4.2; }
+    const isW = !!(FIN && String(d.tm || "").toLowerCase() === FIN.win), lab = (isW ? "★ " : "") + nm;
+    if (q.nm !== lab) { q.nm = lab; q.ch.addNameTag(lab, isW ? "#ffd45a" : "#fff"); } q.ch.setSun(plausiblePts(d.s, d.p, d.f));
+    if (isW && !q.win) { q.win = 1; try { const s = glowSprite(0xffd45a, 7, .5); s.position.set(0, 2.4, 0); q.ch.root.add(s); } catch (e) {} }
+    if (d.wv && d.wv !== q.wvT) { q.wvT = d.wv; q.wave = +d.wd > 0 && +d.wd <= 5 ? +d.wd : 4.2; }
     q.tx = clamp(+d.x, -400, 400); q.tz = clamp(+d.z, -400, 400); q.ta = +d.a || 0; q.ty = clamp(+d.y || 0, 0, 8); q.np = +d.p || 0;
     if ((d.sg || 0) !== q.sg) { q.sg = d.sg || 0; sigBeam(q.ch.root.position.x, q.ch.root.position.z, q.ch.root.position.y); }
     if (d.ls && !q.ls) { q.ls = 1; flyLight(q.ch.root.position); } if (!d.ls) q.ls = 0; });
@@ -133,7 +158,7 @@ function ghostsUpdate(dt, t) {
   }
 }
 function sendPos(t) {
-  if (!RM || !G.S || TEACH || !W.go) return; if (t * 1000 - (W.lastSend || 0) < 110) return; const h = W.hero, ins = W.inside;
+  if (!RM || !G.S || TEACH || !W.go) return; if (t * 1000 - (W.lastSend || 0) < 140) return; const h = W.hero, ins = W.inside;
   const px = ins ? 0 : +h.position.x.toFixed(1), pz = ins ? TW.z + 8 : +h.position.z.toFixed(1), ry = +h.rotation.y.toFixed(2), py = ins ? 0 : +(W.balc ? 5.4 : W.jy).toFixed(1);
   if (px !== W.sx || pz !== W.sz || ry !== W.sr || py !== W.sy) { W.sx = px; W.sz = pz; W.sr = ry; W.sy = py; W.lastSend = t * 1000; try { RM.presence({ x: px, z: pz, a: ry, y: py }).catch(() => {}); } catch (e) {} }
 }
@@ -141,7 +166,7 @@ function sendPos(t) {
 /* ---------- signals / light ---------- */
 function sigBeam(x, z, y) { const m = new THREE.Mesh(new THREE.CylinderGeometry(.35, .35, 30, 12, 1, true), new THREE.MeshBasicMaterial({ color: new THREE.Color(0xfff2a0).multiplyScalar(1.1), transparent: true, opacity: .8, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide })); m.position.set(x, (y || 0) + 15, z); sc.add(m); W.sigs.push({ m, t: 0 }); }
 function flyLight(p) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex(), color: new THREE.Color(0xffe08a).multiplyScalar(1.2), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, depthTest: false })); s.scale.setScalar(2.2); s.renderOrder = 12; sc.add(s); W.fly.push({ s, x: p.x, y: p.y + 2.2, z: p.z, t: 0 }); }
-function doWave(auto) { if (!W || !W.go || TEACH || W.inside || G.Qs) return; W.wv = 4.2; snd("wave"); if (RM) { try { RM.presence({ wv: Date.now() }).catch(() => {}); } catch (e) {} } }
+function doWave(auto) { if (!W || !W.go || TEACH || W.inside || (G.Qs && !auto)) return; const du = auto ? 3 : 4.2; W.wv = du; snd("wave"); if (RM) { try { RM.presence({ wv: Date.now(), wd: du }).catch(() => {}); } catch (e) {} } }
 
 /* ---------- teacher ---------- */
 function doKick() { KICK = 1; try { RM && RM.leave(); } catch (e) {} RM = null; PEERS = []; try { syncGhosts(); } catch (e) {} roomUi(); $("kick").classList.remove("hide"); }
@@ -470,7 +495,7 @@ async function begin(teacher) {
   TEACH = !!teacher; NAME = teacher ? "Müəllim" : ($("nm").value.trim() || "Oyunçu").slice(0, 16); G.NAME = NAME;
   const raw = (document.querySelector(".team.on") ? document.querySelector(".team.on").dataset.code : $("rc").value) || ""; CODE = raw.toLowerCase().replace(/[^a-z0-9-]/g, "") || "sinif";
   $("go").disabled = true; $("tgo").disabled = true; $("go").textContent = "Qoşulur…";
-  await connect(); start(); roomUi(); $("rmb").onclick = () => { if (!RM) connect(); else roomUi(); };
+  await connect(); start(); roomUi(); watchControl(); $("rmb").onclick = () => { if (!RM) connect(); else roomUi(); };
 }
 
 /* ---------- icons ---------- */
@@ -497,7 +522,7 @@ function bindInput() {
   addEventListener("blur", () => { for (const k in keys) keys[k] = 0; });
   $("lkb").onclick = () => { if (!W) return; if (W.pitch > .3) W.pitch = .12; else { const p = W.hero.position; W.yaw = Math.atan2(p.x - TW.x, p.z - TW.z); W.pitch = .85; } };
   $("act").onclick = () => { if (W && W.near) W.near.fn(); }; $("jb").onclick = jump; $("wv").onclick = () => doWave();
-  $("tws").onclick = () => { TJ.ws = Date.now(); pub(); toast("Hamı ekrana dönüb salam verir"); }; $("qc").onclick = closeQ; $("hintb").onclick = useHint; $("mm").onclick = () => $("mm").classList.toggle("big");
+  $("tws").onclick = () => { TJ.ws = Date.now(); pub(); toast("Hamı 3 saniyə salam verir"); }; $("qc").onclick = closeQ; $("hintb").onclick = useHint; $("mm").onclick = () => $("mm").classList.toggle("big");
   $("rkb").onclick = showRank; $("rkx").onclick = () => $("rk").classList.add("hide");
   const muteUi = () => { $("mute").classList.toggle("off", A.isMuted()); $("mute").setAttribute("aria-pressed", A.isMuted() ? "true" : "false"); $("sndq").textContent = A.isMuted() ? "Səsi aç" : "Səsi bağla"; }; muteUi();
   $("mute").onclick = () => { A.setMuted(!A.isMuted()); muteUi(); }; $("sndq").onclick = () => { A.setMuted(!A.isMuted()); muteUi(); };
